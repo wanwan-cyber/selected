@@ -11365,6 +11365,16 @@ function renderVendorStats() {
     prodName[p.id] = p.name;
   });
 
+  // 商品已刪除時查不到廠商，改用交易裡記的名稱，獨立一張卡片
+  const GONE_LABEL = '已刪除的商品', CONSIGN_LABEL = '寄賣商品';
+  const extra = new Set();
+  transactions.forEach(t => (t.items||[]).forEach(i => {
+    if (!i.productId || prodVendor[i.productId]) return;
+    prodVendor[i.productId] = String(i.productId).startsWith('consign_') ? CONSIGN_LABEL : GONE_LABEL;
+    prodName[i.productId] = String(i.name || '').replace(/ \([^()]*\)$/, '') || '（沒有名稱）';
+    extra.add(i.productId);
+  }));
+
   // 彙整：每家廠商的現貨成本/銷售/毛利
   const vendorMap = {};
   function getV(v) {
@@ -11412,7 +11422,9 @@ function renderVendorStats() {
   });
 
   // 排序：依銷售金額（無銷售則依現貨成本）
+  const isExtra = n => n === GONE_LABEL || n === CONSIGN_LABEL;
   const sorted = Object.entries(vendorMap).sort((a,b) => {
+    if (isExtra(a[0]) !== isExtra(b[0])) return isExtra(a[0]) ? 1 : -1; // 已刪除、寄賣排最後
     if (b[1].soldAmt !== a[1].soldAmt) return b[1].soldAmt - a[1].soldAmt;
     return b[1].stockCost - a[1].stockCost;
   });
@@ -11429,7 +11441,9 @@ function renderVendorStats() {
   el.innerHTML = stockHtml + '<div class="vendor-grid">' + sorted.map(([vname, v]) => {
     const margin = v.soldAmt > 0 ? Math.round(v.profit / v.soldAmt * 100) : 0;
     const topThree = Object.entries(v.topProducts).sort((a,b)=>b[1]-a[1]).slice(0,3);
-    const productCount = products.filter(p => (p.vendor||'未指定廠商') === vname && p.preorder !== true).length;
+    const productCount = isExtra(vname)
+      ? [...extra].filter(id => prodVendor[id] === vname).length
+      : products.filter(p => (p.vendor||'未指定廠商') === vname && p.preorder !== true).length;
     return `
       <div class="vendor-card">
         <div class="v-head">
@@ -11439,8 +11453,8 @@ function renderVendorStats() {
         <div class="v-stats">
           <div class="v-stat purchase">
             <div class="v-stat-label">📦 現貨成本</div>
-            <div class="v-stat-val">${fmt(v.stockCost)}</div>
-            <div class="v-stat-label" style="margin-top:2px;">${v.stockQty} 件現貨${v.noCost ? `<br><span style="color:var(--danger);">${v.noCost} 款沒填成本</span>` : ''}</div>
+            <div class="v-stat-val">${isExtra(vname) ? '—' : fmt(v.stockCost)}</div>
+            <div class="v-stat-label" style="margin-top:2px;">${vname === GONE_LABEL ? '商品已刪除' : vname === CONSIGN_LABEL ? '不是自己的貨，不算' : v.stockQty + ' 件現貨'}${v.noCost ? `<br><span style="color:var(--danger);">${v.noCost} 款沒填成本</span>` : ''}</div>
           </div>
           <div class="v-stat sales">
             <div class="v-stat-label">銷售金額</div>
@@ -11463,7 +11477,7 @@ function renderVendorStats() {
         ${topThree.length ? `
           <div class="v-top-prods">
             <div class="v-top-title">🔥 熱銷商品</div>
-            ${topThree.map((p,i) => `<div class="v-top-row"><span class="v-top-name">${i+1}. ${p[0]}</span><span class="v-top-amt">${fmt(p[1])}</span></div>`).join('')}
+            ${topThree.map((p,i) => `<div class="v-top-row"><span class="v-top-name">${i+1}. ${escapeHtml(String(p[0]))}</span><span class="v-top-amt">${fmt(p[1])}</span></div>`).join('')}
           </div>
         ` : '<div class="v-top-prods" style="text-align:center;padding:6px;">尚無銷售紀錄</div>'}
       </div>
