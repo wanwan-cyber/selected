@@ -6,27 +6,34 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1a2e25">
+<meta name="theme-color" content="#5c4a3a">
 
 <title>WANWAN POS</title>
 <style>
   :root {
-    --bg: #f8f5ef;
     --surface: #ffffff;
-    --surface2: #f2ede4;
-    --primary: #1a2e25;
-    --primary-light: #2d4a3e;
-    --gold: #c9a84c;
-    --gold-light: #e8d08a;
-    --text: #2d2d2d;
-    --text-muted: #7a7a7a;
-    --border: #e0d8cc;
-    --danger: #c0392b;
-    --success: #27ae60;
-    --warning: #e67e22;
     --radius: 8px;
     --shadow: 0 2px 12px rgba(0,0,0,0.08);
     --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --bg: #faf5ee;
+    --surface2: #f3eadf;
+    --primary: #5c4a3a;
+    --primary-light: #7a6450;
+    --gold: #a0643a;
+    --gold-dark: #8a5430;
+    --gold-light: #f4d9bb;
+    --on-dark: #f4d9bb;
+    --border: #e8dccd;
+    --text: #43382e;
+    --text-soft: #766858;
+    --text-muted: #766858;
+    --tint: #fdf8f1;
+    --cream: #f3eadf;
+    --danger: #b3402f;
+    --success: #3b7f54;
+    --warning: #a85c18;
+    --gold-rgb: 160,100,58;
+    --primary-rgb: 92,74,58;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; overflow: hidden; }
@@ -69,8 +76,8 @@
   .sidebar-nav button .nav-icon { font-size: 20px; line-height: 1; }
   .sidebar-nav button .nav-label { font-size: 10px; font-weight: 500; letter-spacing: .3px; }
   .sidebar-nav button:hover { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.85); }
-  .sidebar-nav button.active { background: rgba(201,168,76,0.18); color: var(--gold); }
-  .sidebar-nav button.active .nav-icon { filter: drop-shadow(0 0 4px rgba(201,168,76,0.5)); }
+  .sidebar-nav button.active { background: rgba(var(--gold-rgb),0.18); color: var(--gold); }
+  .sidebar-nav button.active .nav-icon { filter: drop-shadow(0 0 4px rgba(var(--gold-rgb),0.5)); }
   .sidebar-clock { padding: 10px 0 14px; font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; line-height: 1.6; flex-shrink: 0; }
   .sidebar-settings { width: 56px; height: 40px; background: transparent; border: none; cursor: pointer; color: rgba(255,255,255,.5); font-size: 16px; transition: all .15s; margin-bottom: 6px; border-radius: 8px; flex-shrink: 0; }
   .sidebar-settings:hover { background: rgba(255,255,255,.08); color: var(--gold); }
@@ -90,7 +97,7 @@
 
   /* Merged search toolbar */
   .pos-toolbar { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-  .pos-toolbar .barcode-wrap { display: flex; align-items: center; gap: 6px; background: #fffbf0; border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 0 10px; height: 36px; flex: 0 0 220px; }
+  .pos-toolbar .barcode-wrap { display: flex; align-items: center; gap: 6px; background: var(--tint); border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 0 10px; height: 36px; flex: 0 0 220px; }
   .pos-toolbar .barcode-wrap input { border: none; background: transparent; outline: none; font-size: 13px; font-weight: 600; color: var(--text); width: 100%; }
   .pos-toolbar .barcode-wrap .bc-icon { font-size: 15px; flex-shrink: 0; }
   .pos-toolbar .search-wrap { flex: 1; display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 10px; height: 36px; }
@@ -107,7 +114,7 @@
   /* Product grid */
   .product-grid { flex: 1; overflow-y: auto; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; align-content: start; }
   .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 11px 12px; cursor: pointer; transition: all .15s; position: relative; }
-  .product-card:hover { border-color: var(--gold); box-shadow: 0 3px 14px rgba(201,168,76,.18); transform: translateY(-2px); }
+  .product-card:hover { border-color: var(--gold); box-shadow: 0 3px 14px rgba(var(--gold-rgb),.18); transform: translateY(-2px); }
   .product-card:active { transform: translateY(0); }
   .product-card .p-cat { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 3px; }
   .product-card .p-name { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 5px; line-height: 1.3; }
@@ -180,8 +187,8 @@
   .cash-row input { flex: 1; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 15px; font-weight: 700; text-align: right; outline: none; }
   .cash-row input:focus { border-color: var(--gold); }
   .change-chip { font-size: 12px; text-align: center; padding: 5px 8px; background: #eef9f2; border-radius: 6px; margin-bottom: 8px; color: var(--success); font-weight: 700; border: 1px solid #c8edd8; }
-  .checkout-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--gold), #b8942a); color: #fff; border: none; border-radius: var(--radius); font-size: 15px; font-weight: 900; cursor: pointer; letter-spacing: 2px; transition: all .2s; box-shadow: 0 3px 12px rgba(201,168,76,.35); }
-  .checkout-btn:hover { box-shadow: 0 5px 18px rgba(201,168,76,.5); transform: translateY(-1px); }
+  .checkout-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; border: none; border-radius: var(--radius); font-size: 15px; font-weight: 900; cursor: pointer; letter-spacing: 2px; transition: all .2s; box-shadow: 0 3px 12px rgba(var(--gold-rgb),.35); }
+  .checkout-btn:hover { box-shadow: 0 5px 18px rgba(var(--gold-rgb),.5); transform: translateY(-1px); }
   .checkout-btn:disabled { background: var(--border); color: var(--text-muted); box-shadow: none; cursor: not-allowed; transform: none; }
   
   /* ══════════════════════════════
@@ -195,9 +202,9 @@
   /* Buttons */
   .btn { padding: 8px 18px; border-radius: var(--radius); border: none; cursor: pointer; font-size: 13px; font-weight: 600; transition: all .18s; display: inline-flex; align-items: center; gap: 5px; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(26,46,37,.25); }
+  .btn-primary:hover { background: var(--primary-light); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(var(--primary-rgb),.25); }
   .btn-gold { background: var(--gold); color: #fff; }
-  .btn-gold:hover { background: #b8942a; }
+  .btn-gold:hover { background: var(--gold-dark); }
   .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
   .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
   .btn-danger { background: transparent; border: 1px solid #f1c5c0; color: var(--danger); }
@@ -210,7 +217,7 @@
   .data-table th { background: var(--surface2); color: var(--primary); padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border-bottom: 2px solid var(--border); }
   .data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
   .data-table tbody tr:last-child td { border-bottom: none; }
-  .data-table tbody tr:hover td { background: #fcfaf5; }
+  .data-table tbody tr:hover td { background: var(--tint); }
   .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
   .badge-green { background: #e8f8ef; color: var(--success); }
   .badge-orange { background: #fef3e8; color: var(--warning); }
@@ -219,10 +226,10 @@
   /* ── Members ── */
   .member-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
   .member-card { background: var(--surface); border-radius: 12px; padding: 18px; box-shadow: var(--shadow); border: 1px solid var(--border); transition: all .2s; position: relative; overflow: hidden; }
-  .member-card::before { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle at top right, rgba(201,168,76,.15), transparent 70%); pointer-events: none; }
+  .member-card::before { content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px; background: radial-gradient(circle at top right, rgba(var(--gold-rgb),.15), transparent 70%); pointer-events: none; }
   .member-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); border-color: var(--gold); }
   .mc-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; position: relative; }
-  .mc-avatar { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 20px; font-weight: 800; flex-shrink: 0; }
+  .mc-avatar { width: 48px; height: 48px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color:var(--on-dark); font-size: 20px; font-weight: 800; flex-shrink: 0; }
   .mc-info { flex: 1; min-width: 0; }
   .mc-name { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 2px; }
   .mc-phone { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
@@ -234,15 +241,15 @@
   .mc-tier { font-size: 10px; padding: 2px 9px; border-radius: 10px; font-weight: 700; display: inline-block; letter-spacing: .5px; margin-left: 4px; vertical-align: middle; }
   .tier-bronze { background: #f5e8d8; color: #8b5e2a; }
   .tier-silver { background: #e8eaf0; color: #5a6475; }
-  .tier-gold { background: linear-gradient(135deg, #fef3d0, #e8d08a); color: #8a6515; }
-  .tier-vip { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--gold); }
+  .tier-gold { background: linear-gradient(135deg, #fef3d0, var(--gold-light)); color: #8a6515; }
+  .tier-vip { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color:var(--on-dark); }
 
   /* ── Report ── */
   .stat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 22px; }
   .stat-card { background: var(--surface); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); border: 1px solid var(--border); position: relative; overflow: hidden; transition: all .2s; }
   .stat-card.stat-today { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border-color: var(--gold); }
   .stat-card.stat-today .sc-label { color: rgba(255,255,255,.7); }
-  .stat-card.stat-today .sc-value { color: var(--gold); }
+  .stat-card.stat-today .sc-value { color: var(--on-dark); }
   .stat-card.stat-today .sc-sub { color: rgba(255,255,255,.85); }
   .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--gold); }
   .stat-card:nth-child(1)::before { background: var(--gold); }
@@ -269,7 +276,7 @@
   /* ── Vendor stats ── */
   .vendor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   .vendor-card { background: linear-gradient(135deg, #fafaf6, #fff); border: 1px solid var(--border); border-radius: 12px; padding: 16px; transition: all .2s; position: relative; overflow: hidden; }
-  .vendor-card::after { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle at top right, rgba(201,168,76,.18), transparent 70%); pointer-events: none; }
+  .vendor-card::after { content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px; background: radial-gradient(circle at top right, rgba(var(--gold-rgb),.18), transparent 70%); pointer-events: none; }
   .vendor-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
   .v-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
   .v-name { font-size: 15px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 6px; }
@@ -301,7 +308,7 @@
   .cc-code { font-family: 'Courier New', monospace; font-size: 18px; font-weight: 900; color: var(--primary); letter-spacing: 2px; }
   .cc-desc { font-size: 13px; color: var(--text); margin: 4px 0 10px; font-weight: 500; }
   .cc-meta { display: flex; gap: 14px; font-size: 11px; color: var(--text-muted); flex-wrap: wrap; }
-  .cc-discount { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, var(--gold), #b8942a); color: #fff; font-size: 13px; font-weight: 800; padding: 5px 11px; border-radius: 14px; box-shadow: 0 2px 6px rgba(201,168,76,.4); }
+  .cc-discount { position: absolute; top: 14px; right: 14px; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #fff; font-size: 13px; font-weight: 800; padding: 5px 11px; border-radius: 14px; box-shadow: 0 2px 6px rgba(var(--gold-rgb),.4); }
   .cc-actions { display: flex; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); }
 
   /* ══════════════════════════════
@@ -321,13 +328,13 @@
   .form-group { margin-bottom: 14px; }
   .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text); letter-spacing: .3px; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 7px; font-size: 13px; outline: none; background: var(--bg); transition: all .15s; font-family: inherit; }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(201,168,76,.12); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); background: #fff; box-shadow: 0 0 0 3px rgba(var(--gold-rgb),.12); }
   .form-row { display: flex; gap: 12px; }
   .form-row .form-group { flex: 1; }
   .modal-foot { padding: 14px 22px 18px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; background: var(--bg); }
 
   /* Hold/Park orders */
-  .hold-bar { padding: 8px 14px; background: linear-gradient(135deg, #fef3e8, #fff6e8); border-bottom: 1px solid var(--border); display: flex; gap: 6px; overflow-x: auto; align-items: center; }
+  .hold-bar { padding: 8px 14px; background: linear-gradient(135deg, #fef3e8, var(--tint)); border-bottom: 1px solid var(--border); display: flex; gap: 6px; overflow-x: auto; align-items: center; }
   .hold-bar::-webkit-scrollbar { height: 3px; }
   .hold-bar .hold-label { font-size: 10px; color: var(--warning); font-weight: 700; white-space: nowrap; padding-right: 4px; letter-spacing: .5px; }
   .hold-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px 4px 10px; background: #fff; border: 1px solid var(--warning); border-radius: 14px; font-size: 11px; cursor: pointer; white-space: nowrap; transition: all .15s; flex-shrink: 0; }
@@ -339,7 +346,7 @@
 
   /* Big grand display */
   .grand-display { padding: 14px 16px 12px; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; flex-shrink: 0; position: relative; overflow: hidden; }
-  .grand-display::before { content: ''; position: absolute; right: -20px; top: -20px; width: 80px; height: 80px; background: radial-gradient(circle, rgba(201,168,76,.3), transparent 70%); pointer-events: none; }
+  .grand-display::before { content: ''; position: absolute; right: -20px; top: -20px; width: 80px; height: 80px; background: radial-gradient(circle, rgba(var(--gold-rgb),.3), transparent 70%); pointer-events: none; }
   .grand-label { font-size: 11px; color: rgba(255,255,255,.7); letter-spacing: 2px; text-align: center; font-weight: 600; }
   .grand-amount { font-size: 36px; font-weight: 900; color: var(--gold); text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1.1; margin-top: 2px; text-shadow: 0 2px 8px rgba(0,0,0,.2); }
 
@@ -355,22 +362,22 @@
 
   /* Change chip variations */
   .change-chip.insufficient { background: #fde8e8; color: var(--danger); border-color: #f3b8b0; }
-  .change-chip.exact { background: #fffbf0; color: var(--gold); border-color: #e8d08a; }
+  .change-chip.exact { background: var(--tint); color: var(--gold); border-color: var(--gold-light); }
 
   /* Product card cart badge */
-  .product-card .cart-badge { position: absolute; top: 6px; right: 6px; background: var(--gold); color: #fff; border-radius: 10px; min-width: 20px; height: 20px; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 6px; box-shadow: 0 2px 6px rgba(201,168,76,.4); animation: badgePulse .3s ease-out; }
+  .product-card .cart-badge { position: absolute; top: 6px; right: 6px; background: var(--gold); color: #fff; border-radius: 10px; min-width: 20px; height: 20px; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 6px; box-shadow: 0 2px 6px rgba(var(--gold-rgb),.4); animation: badgePulse .3s ease-out; }
   @keyframes badgePulse { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-  .product-card.in-cart { border-color: var(--gold); background: linear-gradient(135deg, #fffbf0, #fff); }
+  .product-card.in-cart { border-color: var(--gold); background: linear-gradient(135deg, var(--tint), #fff); }
   .stock-matrix { width: 100%; border-collapse: collapse; font-size: 12px; }
   .stock-matrix th, .stock-matrix td { padding: 5px 6px; border: 1px solid var(--border); text-align: center; background: #fff; }
   .stock-matrix th { background: var(--surface2); color: var(--primary); font-weight: 700; font-size: 11px; }
-  .stock-matrix th:first-child { background: var(--primary); color: var(--gold); }
+  .stock-matrix th:first-child { background: var(--primary); color:var(--on-dark); }
   .stock-matrix td:first-child { background: var(--surface2); font-weight: 600; color: var(--primary); }
   .stock-matrix input { width: 100%; max-width: 60px; padding: 4px 6px; border: 1px solid transparent; border-radius: 4px; font-size: 13px; text-align: center; font-weight: 600; background: transparent; font-variant-numeric: tabular-nums; }
-  .stock-matrix input:focus { outline: none; border-color: var(--gold); background: #fffbf0; }
+  .stock-matrix input:focus { outline: none; border-color: var(--gold); background: var(--tint); }
   .stock-matrix input.low { color: var(--warning); }
   .stock-matrix input.zero { color: var(--text-muted); }
-  .stock-matrix .stock-total { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: var(--gold); font-weight: 800; }
+  .stock-matrix .stock-total { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color:var(--on-dark); font-weight: 800; }
   .stock-matrix .stock-total td { background: transparent; color: var(--gold); border-color: var(--primary); }
   .stock-matrix-simple { padding: 14px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
   .stock-matrix-simple input { width: 140px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 16px; text-align: center; font-weight: 700; }
@@ -413,7 +420,7 @@
   .trend-chart { display: flex; flex-direction: column; gap: 6px; }
   .trend-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 6px 4px; border-radius: 6px; transition: background .15s; }
   .trend-row:hover { background: var(--bg); }
-  .trend-today { background: linear-gradient(90deg, rgba(201,168,76,.08), transparent); border-left: 3px solid var(--gold); padding-left: 8px; }
+  .trend-today { background: linear-gradient(90deg, rgba(var(--gold-rgb),.08), transparent); border-left: 3px solid var(--gold); padding-left: 8px; }
   .trend-label { line-height: 1.2; }
   .trend-date { font-size: 13px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
   .trend-weekday { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
@@ -460,7 +467,7 @@
     .sidebar-nav button .nav-icon { font-size: 18px; }
     .sidebar-nav button .nav-label { font-size: 10px; }
     .sidebar-nav button.active {
-      background: rgba(201,168,76,0.18);
+      background: rgba(var(--gold-rgb),0.18);
       border-top: 2px solid var(--gold);
     }
     .sidebar-clock { display: none; }
@@ -522,24 +529,24 @@
       align-items: center;
       gap: 10px;
       padding: 8px 12px;
-      background: var(--cream, #FAF3EB);
+      background: var(--cream, var(--tint));
       border-top: 1px solid var(--border);
       flex-shrink: 0;
       cursor: pointer;
     }
     .cart-mini-bar .mini-total-block { flex: 1; }
     .cart-mini-bar .mini-total-label { font-size: 10px; color: var(--text-muted, #888); line-height: 1; }
-    .cart-mini-bar .mini-total-amount { font-size: 22px; font-weight: 900; color: var(--gold, #c9a84c); line-height: 1.2; margin-top: 2px; }
+    .cart-mini-bar .mini-total-amount { font-size: 22px; font-weight: 900; color: var(--gold, var(--gold)); line-height: 1.2; margin-top: 2px; }
     .cart-mini-bar .mini-checkout-btn {
       padding: 12px 22px;
-      background: linear-gradient(135deg, var(--gold, #c9a84c), #b8942a);
+      background: linear-gradient(135deg, var(--gold, var(--gold)), var(--gold-dark));
       color: #fff;
       border: none;
       border-radius: var(--radius, 10px);
       font-size: 15px;
       font-weight: 900;
       letter-spacing: 1px;
-      box-shadow: 0 3px 10px rgba(201,168,76,.35);
+      box-shadow: 0 3px 10px rgba(var(--gold-rgb),.35);
     }
     /* 結帳明細 default 隱藏（收在 sheet 裡） */
     .cart-checkout-section { display: none; }
@@ -787,8 +794,8 @@
     transition: all .18s;
     letter-spacing: 0.3px;
   }
-  .oo-tab:hover { background: rgba(201,168,76,0.08); color: var(--primary); }
-  .oo-tab.active { background: var(--primary); color: var(--gold); }
+  .oo-tab:hover { background: rgba(var(--gold-rgb),0.08); color: var(--primary); }
+  .oo-tab.active { background: var(--primary); color:var(--on-dark); }
   .oo-tab .oo-tab-count {
     display: inline-block;
     margin-left: 4px;
@@ -821,14 +828,14 @@
     overflow: hidden;
     transition: all .2s;
   }
-  .oo-card:hover { box-shadow: 0 4px 14px rgba(26,46,37,0.08); border-color: rgba(201,168,76,0.4); }
+  .oo-card:hover { box-shadow: 0 4px 14px rgba(var(--primary-rgb),0.08); border-color: rgba(var(--gold-rgb),0.4); }
 
   .oo-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 12px 14px;
-    background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(201,168,76,0.02));
+    background: linear-gradient(135deg, rgba(var(--gold-rgb),0.05), rgba(var(--gold-rgb),0.02));
     border-bottom: 1px solid var(--border);
   }
   .oo-order-no {
@@ -878,7 +885,7 @@
     font-weight: 600;
     letter-spacing: 0.3px;
   }
-  .oo-member-badge.new { background: rgba(201,168,76,0.15); color: var(--gold-dark); border: 1px solid var(--gold); }
+  .oo-member-badge.new { background: rgba(var(--gold-rgb),0.15); color: var(--gold-dark); border: 1px solid var(--gold); }
   .oo-member-badge.exist { background: rgba(74,144,226,0.1); color: #4A90E2; border: 1px solid rgba(74,144,226,0.3); }
 
   .oo-customer-phone {
@@ -992,8 +999,8 @@
   /* 🏷 標籤版面編輯 overlay (v2.9.51) */
   .label-edit-el {
     position: absolute;
-    border: 2px dashed #c9a84c;
-    background: rgba(201, 168, 76, 0.08);
+    border: 2px dashed var(--gold);
+    background: rgba(var(--gold-rgb), 0.08);
     cursor: move;
     box-sizing: border-box;
     border-radius: 4px;
@@ -1004,7 +1011,7 @@
   }
   .label-edit-el:hover,
   .label-edit-el:active {
-    background: rgba(201, 168, 76, 0.22);
+    background: rgba(var(--gold-rgb), 0.22);
     border-color: #8B6F47;
   }
   .label-edit-el::before {
@@ -1057,7 +1064,7 @@
   #products-table .pmx-shop.on { background:#eef5f0; border-color:#cfe2d6; color:#2d6a4a; }
   #products-table .pmx-ops { display:inline-flex; gap:6px; align-items:center; }
   #products-table .pmx-edit { height:34px; padding:0 14px; background:var(--primary); color:#fff; border:none; border-radius:7px; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
-  .pmx-hint { padding:12px 16px; text-align:center; font-size:13px; background:#fffbf0; color:var(--text); }
+  .pmx-hint { padding:12px 16px; text-align:center; font-size:13px; background:var(--tint); color:var(--text); }
   .pmx-hint button { margin-left:8px; padding:6px 14px; border-radius:8px; border:none; background:var(--gold); color:#fff; font-weight:700; font-family:inherit; font-size:13px; cursor:pointer; }
   @media (max-width: 1100px) and (min-width: 769px) {
     #products-table td, #products-table th { padding-left:8px; padding-right:8px; }
@@ -1175,6 +1182,15 @@
     .cash-row input, .cash-row .clear-cash, .cash-row .change-chip { height:46px; }
     body.checkout-sheet-open .grand-display { padding:12px 16px; }
   }
+  /* ══ 深底上的強調字用淺色，才看得清楚 ══ */
+  .sidebar-logo, .sidebar-nav button.active, .sidebar-settings:hover, .grand-amount, .oo-tab.active { color: var(--on-dark) !important; }
+  .sidebar-nav button { color: rgba(255,255,255,.72); }
+  .sidebar-nav button.active { background: rgba(255,255,255,.14); }
+  .sidebar-clock { color: rgba(255,255,255,.6); }
+  .grand-amount { text-shadow: none; }
+  .checkout-btn { background: var(--gold); box-shadow: none; }
+  .checkout-btn:hover { background: var(--gold-dark); box-shadow: none; }
+  .checkout-btn:disabled { background: var(--border); }
 </style>
 <!-- 🏷 條碼產生器（JsBarcode）for 標籤列印 v2.9.50 -->
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -1458,7 +1474,7 @@
         </div>
 
         <!-- 未開始盤點時的提示 -->
-        <div id="st-welcome" style="background:linear-gradient(135deg,#fffbf0,#fff);border:1px solid var(--gold);border-radius:12px;padding:30px;text-align:center;">
+        <div id="st-welcome" style="background:linear-gradient(135deg,var(--tint),#fff);border:1px solid var(--gold);border-radius:12px;padding:30px;text-align:center;">
           <div style="font-size:48px;margin-bottom:12px;">📋</div>
           <h3 style="color:var(--primary);margin-bottom:10px;">開始一次庫存盤點</h3>
           <p style="color:var(--text-muted);font-size:13px;line-height:1.7;max-width:520px;margin:0 auto 20px;">
@@ -1492,7 +1508,7 @@
           <div id="st-scan-bar" style="display:none;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;padding:16px;margin-bottom:14px;">
             <label style="font-size:11px;color:rgba(255,255,255,.7);letter-spacing:1px;display:block;margin-bottom:6px;">📦 掃描槍或鍵盤輸入條碼後按 Enter（每次 +1）</label>
             <input type="text" id="st-scan-input" placeholder="條碼..." style="width:100%;padding:14px;border:none;border-radius:8px;font-size:18px;font-family:monospace;letter-spacing:2px;outline:none;background:#fff;" onkeydown="if(event.key==='Enter')stScanBarcode()" autofocus>
-            <div id="st-scan-feedback" style="margin-top:8px;font-size:13px;color:var(--gold);font-weight:600;min-height:18px;"></div>
+            <div id="st-scan-feedback" style="margin-top:8px;font-size:13px;color:var(--on-dark);font-weight:600;min-height:18px;"></div>
           </div>
 
           <!-- 篩選工具列 -->
@@ -1762,7 +1778,7 @@
           <input type="text" id="pm-vendor-input" placeholder="新增廠商…" style="flex:1;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addNewVendor();}">
           <button class="btn btn-outline btn-sm" onclick="addNewVendor()">＋ 新增</button>
         </div>
-        <div id="pm-vendor-code-row" style="display:none;margin-top:10px;background:#fffbf0;border:1px solid var(--gold);border-radius:6px;padding:8px 12px;">
+        <div id="pm-vendor-code-row" style="display:none;margin-top:10px;background:var(--tint);border:1px solid var(--gold);border-radius:6px;padding:8px 12px;">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <label style="font-size:12px;font-weight:600;color:var(--primary);">廠商代號 <span style="font-weight:400;color:var(--text-muted);">（條碼首字）</span></label>
             <input type="text" id="pm-vendor-code" maxlength="1" style="width:42px;padding:4px 6px;border:1px solid var(--gold);border-radius:6px;font-size:16px;font-family:monospace;font-weight:800;text-align:center;text-transform:uppercase;background:#fff;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');saveCurrentVendorCode()">
@@ -1822,7 +1838,7 @@
       <div class="variant-section">
         <h4>📏 商品實測尺寸 <span style="font-weight:400;color:var(--text-muted);font-size:11px;">（每個尺碼都填一組；客人可在官網比對合身度）</span></h4>
         <div id="pm-measurements-grid"></div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6;background:#faf7f2;border-radius:6px;padding:8px 10px;">
+        <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6;background:var(--bg);border-radius:6px;padding:8px 10px;">
           💡 單位 cm，用不到的欄位留空。<br>
           🎯 客人在官網輸入自己尺寸 → 系統找最適合的尺碼推薦，並對比所有尺碼。
         </div>
@@ -1850,7 +1866,7 @@
         </div>
       </div>
       <!-- 上架官網開關 -->
-      <div class="form-group" style="padding:12px 14px;background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.03));border-radius:8px;border:1px solid var(--gold-light);">
+      <div class="form-group" style="padding:12px 14px;background:linear-gradient(135deg,rgba(var(--gold-rgb),.08),rgba(var(--gold-rgb),.03));border-radius:8px;border:1px solid var(--gold-light);">
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:var(--primary);font-weight:700;margin:0;">
           <input type="checkbox" id="pm-online-shop" style="width:20px;height:20px;cursor:pointer;accent-color:var(--gold);flex-shrink:0;">
           <span>🛒 上架到官網</span>
@@ -1897,7 +1913,7 @@
           <span>🏷️ 商品標籤</span>
           <span style="font-size:11px;color:var(--text-muted);font-weight:400;">（顯示在商品卡右上角）</span>
         </label>
-        <div id="pm-tags-grid" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;"></div>
+        <div id="pm-tags-grid" style="display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;"></div>
         <div style="margin-top:6px;display:flex;gap:6px;">
           <input type="text" id="pm-tag-custom" placeholder="自訂標籤（例：明星商品、經典款）" style="flex:1;padding:6px 10px;font-size:12px;border:1px solid var(--border);border-radius:6px;" maxlength="8">
           <button type="button" class="btn btn-outline btn-sm" onclick="addCustomTag()" style="font-size:12px;white-space:nowrap;">+ 新增</button>
@@ -1956,7 +1972,7 @@
       <button class="modal-close" onclick="closeModal('merge-preview-modal')">×</button>
     </div>
     <div class="modal-body">
-      <div id="mp-summary" style="background:linear-gradient(135deg,#fffbf0,#fff5e0);border:1px solid var(--gold);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:var(--primary);line-height:1.7;"></div>
+      <div id="mp-summary" style="background:linear-gradient(135deg,var(--tint),#fff5e0);border:1px solid var(--gold);border-radius:10px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:var(--primary);line-height:1.7;"></div>
       <div style="background:var(--bg);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:var(--text-muted);line-height:1.6;">
         📌 <strong>合併規則：</strong>最早的會員為主帳號 · 點數/消費相加 · 空欄位互補 · 舊交易/掛單自動搬遷到主帳號
       </div>
@@ -2046,7 +2062,7 @@
       <button class="modal-close" onclick="closeModal('batch-modal')">×</button>
     </div>
     <div class="modal-body">
-      <div style="background:#fffbf0;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--primary);line-height:1.6;">
+      <div style="background:var(--tint);border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--primary);line-height:1.6;">
         💡 一張進貨單常見的情境：選擇廠商後，每列填寫一筆商品。每列可有不同的成本、售價、顏色、尺寸。條碼會自動依「廠商首字 + 批價前2碼 + 款號後4碼」產生。
       </div>
 
@@ -2208,7 +2224,7 @@
     </div>
     <div class="modal-body">
       <div id="vqr-vendor-name" style="text-align:center;font-weight:700;color:var(--primary);font-size:15px;margin-bottom:14px;"></div>
-      <div style="background:linear-gradient(135deg,#fffbf0,#fff);border:1px solid var(--gold);border-radius:10px;padding:14px;">
+      <div style="background:linear-gradient(135deg,var(--tint),#fff);border:1px solid var(--gold);border-radius:10px;padding:14px;">
         <div style="font-size:12px;color:var(--primary);font-weight:700;margin-bottom:6px;">🔗 寄賣商建檔網址：</div>
         <div id="vqr-url" style="padding:10px;background:#fff;border:1px solid var(--border);border-radius:6px;font-family:monospace;font-size:11px;word-break:break-all;color:var(--primary);line-height:1.6;"></div>
         <button class="btn btn-gold btn-sm" onclick="copyVendorURL()" style="margin-top:10px;width:100%;">📋 複製網址</button>
@@ -2236,7 +2252,7 @@
       <button class="modal-close" onclick="closeModal('cpaste-modal')">×</button>
     </div>
     <div class="modal-body">
-      <div style="background:linear-gradient(135deg,#fffbf0,#fff);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--primary);line-height:1.6;">
+      <div style="background:linear-gradient(135deg,var(--tint),#fff);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:12px;color:var(--primary);line-height:1.6;">
         📋 把寄賣商傳給你的 JSON 內容貼到下方，或點「📁 選擇檔案」載入 JSON 檔
       </div>
       <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
@@ -2433,7 +2449,7 @@
       <div id="label-print-list" style="margin-bottom:14px;"></div>
 
       <!-- 標籤預覽 -->
-      <div style="padding:24px 16px;background:linear-gradient(135deg,#faf7f2,#f5efe3);border-radius:12px;text-align:center;border:1px dashed #d4c5a8;">
+      <div style="padding:24px 16px;background:linear-gradient(135deg,var(--bg),#f5efe3);border-radius:12px;text-align:center;border:1px dashed #d4c5a8;">
         <div id="label-preview-wrap" style="position:relative;display:inline-block;max-width:100%;">
           <canvas id="label-preview" style="background:#fff;max-width:100%;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.08);display:block;"></canvas>
           <div id="label-edit-overlay" style="position:absolute;left:0;top:0;display:none;"></div>
@@ -2467,7 +2483,7 @@
       <div style="margin-top:14px;padding:12px 14px;background:linear-gradient(135deg,#f0f6ff,#e8f0ff);border-radius:10px;border:1px solid #c8d8f5;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
           <div style="font-size:13px;font-weight:800;color:#2a4a85;">🖨 精臣 B1 藍牙直連</div>
-          <div id="bt-status" style="font-size:12px;"><span style="color:#c9a84c;">○ 未連線</span></div>
+          <div id="bt-status" style="font-size:12px;"><span style="color:var(--gold);">○ 未連線</span></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
           <button class="btn btn-sm" id="bt-connect-btn" onclick="btToggleConnect()"
@@ -2555,7 +2571,7 @@
       <button class="modal-close" onclick="closeModal('tag-products-modal')">×</button>
     </div>
     <div class="modal-body" style="max-height:75vh;overflow-y:auto;">
-      <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid #A683B0;padding:8px 12px;border-radius:4px;">
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid #A683B0;padding:8px 12px;border-radius:4px;">
         💡 依標籤分組看所有被標記的商品。點商品旁的 ❌ 直接把該標籤從該商品移除（會立即生效並同步）。
       </div>
       <div id="tag-products-content"></div>
@@ -2575,7 +2591,7 @@
     </div>
     <div class="modal-body" style="padding:0;">
       <!-- Tab 列 -->
-      <div id="mgmt-tabs" style="display:flex;gap:0;background:#faf7f2;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;">
+      <div id="mgmt-tabs" style="display:flex;gap:0;background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;">
         <button type="button" data-mgmt-tab="tags" onclick="mgmtSwitchTab('tags')" class="mgmt-tab-btn" style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:13px;font-weight:700;color:var(--text-soft);cursor:pointer;border-bottom:3px solid transparent;transition:.15s;">🏷 標籤</button>
         <button type="button" data-mgmt-tab="cats" onclick="mgmtSwitchTab('cats')" class="mgmt-tab-btn" style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:13px;font-weight:700;color:var(--text-soft);cursor:pointer;border-bottom:3px solid transparent;transition:.15s;">🗂 分類</button>
         <button type="button" data-mgmt-tab="colors" onclick="mgmtSwitchTab('colors')" class="mgmt-tab-btn" style="flex:1;padding:12px 8px;border:none;background:transparent;font-size:13px;font-weight:700;color:var(--text-soft);cursor:pointer;border-bottom:3px solid transparent;transition:.15s;">🎨 商品顏色</button>
@@ -2585,12 +2601,12 @@
 
       <!-- Tab 1: 標籤 -->
       <div id="mgmt-pane-tags" class="mgmt-pane" style="padding:16px;max-height:calc(70vh - 60px);overflow-y:auto;">
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
           💡 商品標籤（顯示在官網商品卡右上角）。變更會同步到官網。名稱最多 8 字。
         </div>
         <div id="tag-color-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         <button type="button" class="btn btn-outline btn-sm" onclick="tcAddRow()" style="margin-top:10px;width:100%;">＋ 新增標籤</button>
-        <div style="margin-top:12px;padding:10px;background:#faf7f2;border-radius:8px;border-left:3px solid #A683B0;">
+        <div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;border-left:3px solid #A683B0;">
           <button type="button" class="btn btn-outline btn-sm" onclick="openTagProductsModal()" style="width:100%;font-size:13px;color:#A683B0;border-color:#A683B0;">🔍 按標籤查看/取消商品</button>
           <div style="font-size:11px;color:var(--text-muted);margin-top:6px;line-height:1.5;">依標籤分組看所有被標記的商品，可直接 ❌ 取消單個商品的標籤</div>
         </div>
@@ -2601,7 +2617,7 @@
 
       <!-- Tab 2: 分類 -->
       <div id="mgmt-pane-cats" class="mgmt-pane" style="display:none;padding:16px;max-height:calc(70vh - 60px);overflow-y:auto;">
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
           💡 <strong>改名</strong>：直接改輸入框，儲存後所有商品跟著改 <strong>刪除</strong>：點 🗑️，會問要移到哪 <strong>合併</strong>：兩個改成同名 <strong>排序</strong>：▲▼
         </div>
         <div id="cm-list" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -2613,7 +2629,7 @@
 
       <!-- Tab 3: 商品顏色 -->
       <div id="mgmt-pane-colors" class="mgmt-pane" style="display:none;padding:16px;max-height:calc(70vh - 60px);overflow-y:auto;">
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
           💡 <strong>全域色卡</strong>：所有商品用過的顏色統一管理。<br>
           設定後，新商品新增同名顏色時會自動套用色碼；已存在的商品保留原本設定（除非按下方「同步到所有商品」）。
         </div>
@@ -2626,7 +2642,7 @@
 
       <!-- Tab 4: 組合價 (v2.9.20) -->
       <div id="mgmt-pane-bundles" class="mgmt-pane" style="display:none;padding:16px;max-height:calc(70vh - 60px);overflow-y:auto;">
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid #D49768;padding:8px 12px;border-radius:4px;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid #D49768;padding:8px 12px;border-radius:4px;">
           💡 <strong>指定組合價</strong>：A + B 一起買打包價。<br>
           POS 結帳 + 官網訂單都會自動偵測並套用，顯示省多少。
         </div>
@@ -2639,7 +2655,7 @@
 
       <!-- Tab 5: 尺寸示意圖 (v2.9.23) -->
       <div id="mgmt-pane-guides" class="mgmt-pane" style="display:none;padding:16px;max-height:calc(70vh - 60px);overflow-y:auto;">
-        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid #7BA482;padding:8px 12px;border-radius:4px;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid #7BA482;padding:8px 12px;border-radius:4px;">
           💡 <strong>尺寸示意圖</strong>：每個商品類型貼一張 URL（Cloudinary 或任何網址），官網詳情頁會依商品類型自動顯示對應的示意圖。<br>
           🎯 範例：褲子商品 → 自動顯示褲子的示意圖。
         </div>
@@ -2676,9 +2692,9 @@
       <div style="margin-bottom:10px;">
         <input type="text" id="swap-search" placeholder="🔍 搜尋商品名稱 / 款號" oninput="swapFilterProducts()" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;">
       </div>
-      <div id="swap-product-list" style="max-height:45vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:#faf7f2;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-content:start;"></div>
+      <div id="swap-product-list" style="max-height:45vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-content:start;"></div>
       <!-- 選定商品後的規格選擇 -->
-      <div id="swap-variant-section" style="display:none;margin-top:12px;padding:12px;background:#fffbf0;border:1px solid var(--gold);border-radius:8px;">
+      <div id="swap-variant-section" style="display:none;margin-top:12px;padding:12px;background:var(--tint);border:1px solid var(--gold);border-radius:8px;">
         <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;" id="swap-selected-name"></div>
         <div id="swap-color-section" style="margin-bottom:8px;"></div>
         <div id="swap-size-section" style="margin-bottom:8px;"></div>
@@ -2723,7 +2739,7 @@
       <div style="margin-bottom:10px;">
         <input type="text" id="additem-search" placeholder="🔍 搜尋商品名稱 / 款號" oninput="addItemFilterProducts()" style="width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;">
       </div>
-      <div id="additem-product-list" style="max-height:45vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:#faf7f2;padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-content:start;"></div>
+      <div id="additem-product-list" style="max-height:45vh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;align-content:start;"></div>
       <!-- 選定商品後的規格選擇 -->
       <div id="additem-variant-section" style="display:none;margin-top:12px;padding:12px;background:#f0f8f0;border:1px solid #4a8a4a;border-radius:8px;">
         <div style="font-size:13px;font-weight:700;color:#2d7a2d;margin-bottom:8px;" id="additem-selected-name"></div>
@@ -2754,7 +2770,7 @@
       <button class="modal-close" onclick="closeModal('color-picker-modal')">×</button>
     </div>
     <div class="modal-body" style="max-height:75vh;overflow-y:auto;">
-      <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:#faf7f2;border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:12px;background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:4px;">
         💡 <strong>流程</strong>：選一張照片 → 點照片上的顏色 → 輸入顏色名稱 → 確認加入。
       </div>
 
@@ -2767,14 +2783,14 @@
       <!-- Canvas 取色區 -->
       <div id="cp-canvas-wrap" style="display:none;margin-bottom:12px;">
         <div style="font-size:12px;font-weight:600;color:var(--primary);margin-bottom:6px;">2️⃣ 點照片上想要的顏色（用手指或滑鼠）</div>
-        <div style="position:relative;background:#faf7f2;border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;overflow:hidden;">
+        <div style="position:relative;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;overflow:hidden;">
           <canvas id="cp-canvas" style="max-width:100%;max-height:50vh;cursor:crosshair;touch-action:none;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08);"></canvas>
         </div>
         <div id="cp-tip" style="font-size:11px;color:var(--text-muted);margin-top:6px;text-align:center;">點照片任何位置取色（可反覆重點）</div>
       </div>
 
       <!-- 取色結果 + 命名 -->
-      <div id="cp-result" style="display:none;background:#fffbf0;border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:12px;">
+      <div id="cp-result" style="display:none;background:var(--tint);border:1px solid var(--gold);border-radius:8px;padding:12px;margin-bottom:12px;">
         <div style="font-size:12px;font-weight:600;color:var(--primary);margin-bottom:8px;">3️⃣ 取到的顏色 + 命名</div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
           <div id="cp-swatch" style="width:56px;height:56px;border-radius:50%;background:#8B6F47;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15);flex-shrink:0;"></div>
@@ -3770,7 +3786,7 @@ function updateBtStatus() {
   if (niimbotPrinter.connected) {
     el.innerHTML = `<span style="color:#4a8e5a;font-weight:700;">● 已連線</span> <span style="color:#888;">(${niimbotPrinter.device?.name || '精臣'})</span>`;
   } else {
-    el.innerHTML = `<span style="color:#c9a84c;">○ 未連線</span>`;
+    el.innerHTML = `<span style="color:var(--gold);">○ 未連線</span>`;
   }
   const btn = document.getElementById('bt-connect-btn');
   if (btn) btn.textContent = niimbotPrinter.connected ? '🔌 中斷連線' : '🔵 連接藍牙';
@@ -3981,7 +3997,7 @@ function renderCatBar() {
   }).join('');
 
   if (hasConsign) {
-    html += `<button class="cat-btn ${activeCat==='__consign__'?'active':''}" onclick="setCat('__consign__')" style="background:${activeCat==='__consign__'?'var(--gold)':'rgba(201,168,76,.15)'};color:${activeCat==='__consign__'?'#fff':'var(--gold)'};border-color:var(--gold);font-weight:700;">🏬 寄賣 <span style="opacity:.85;font-size:11px;font-weight:400;">(${consignInStock.length})</span></button>`;
+    html += `<button class="cat-btn ${activeCat==='__consign__'?'active':''}" onclick="setCat('__consign__')" style="background:${activeCat==='__consign__'?'var(--gold)':'rgba(var(--gold-rgb),.15)'};color:${activeCat==='__consign__'?'#fff':'var(--gold)'};border-color:var(--gold);font-weight:700;">🏬 寄賣 <span style="opacity:.85;font-size:11px;font-weight:400;">(${consignInStock.length})</span></button>`;
   }
   bar.innerHTML = html;
 }
@@ -4566,7 +4582,7 @@ function onMemberSearchInput() {
       onmousedown="setMember(members.find(x=>x.id==='${m.id}'))"
       onmouseenter="this.style.background='var(--surface2)'"
       onmouseleave="this.style.background=''">
-      <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;flex-shrink:0;">${escapeHtml(String(m.name || '')[0])}</div>
+      <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--on-dark);font-weight:700;flex-shrink:0;">${escapeHtml(String(m.name || '')[0])}</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:600;">${escapeHtml(m.name)} <span class="mc-tier ${tc}" style="font-size:10px;">${tier}</span></div>
         <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(formatPhoneDisplay(m.phone))}　${escapeHtml(m.points)}pt</div>
@@ -4901,7 +4917,7 @@ function renderTagProductsList() {
   });
   const tagNames = Object.keys(groups);
   if (tagNames.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;background:#faf7f2;border-radius:8px;">尚無被標記的商品<br><span style="font-size:11px;">在商品列上點 ＋ 加標籤，或進商品編輯裡加</span></div>';
+    el.innerHTML = '<div style="text-align:center;padding:32px;color:var(--text-muted);font-size:13px;background:var(--bg);border-radius:8px;">尚無被標記的商品<br><span style="font-size:11px;">在商品列上點 ＋ 加標籤，或進商品編輯裡加</span></div>';
     return;
   }
   // 排序：按 PM_TAGS 順序
@@ -5030,7 +5046,7 @@ function renderProductsTable() {
       </td>
       <td class="c-ops" style="text-align:right;white-space:nowrap;">
         <div class="pmx-ops">
-          ${pmBulkMode ? `<input type="checkbox" class="pm-bulk-check" data-id="${p.id}" ${pmBulkSelected.has(p.id) ? 'checked' : ''} onchange="togglePmBulkPick('${p.id}')" style="width:20px;height:20px;cursor:pointer;accent-color:#c9a84c;margin-right:2px;vertical-align:middle;">` : ''}
+          ${pmBulkMode ? `<input type="checkbox" class="pm-bulk-check" data-id="${p.id}" ${pmBulkSelected.has(p.id) ? 'checked' : ''} onchange="togglePmBulkPick('${p.id}')" style="width:20px;height:20px;cursor:pointer;accent-color:var(--gold);margin-right:2px;vertical-align:middle;">` : ''}
           <button class="pmx-edit" onclick="openProductModal('${p.id}')">編輯</button>
           ${p.preorder === true
             ? `<button onclick="convertPreorderToRegular('${p.id}')" title="貨到了，轉為一般商品並輸入庫存" style="width:32px;height:32px;padding:0;background:#8B6F47;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;">📦</button>`
@@ -5046,7 +5062,7 @@ function renderProductsTable() {
   const inactiveHtml = soldOpen ? inactiveList.map(p => renderRow(p, true)).join('') : '';
   const dividerRow = inactiveList.length > 0 ? `
     <tr onclick="pmToggleSoldOut()" style="cursor:pointer;">
-      <td colspan="9" style="padding:14px 16px;text-align:center;background:linear-gradient(180deg,#faf7f2 0%,#f2ede3 100%);border-top:2px dashed var(--border);border-bottom:${pmShowSoldOut ? '2px dashed var(--border)' : 'none'};font-weight:700;color:var(--text-soft);letter-spacing:.5px;font-size:13px;">
+      <td colspan="9" style="padding:14px 16px;text-align:center;background:linear-gradient(180deg,var(--bg) 0%,var(--surface2) 100%);border-top:2px dashed var(--border);border-bottom:${pmShowSoldOut ? '2px dashed var(--border)' : 'none'};font-weight:700;color:var(--text-soft);letter-spacing:.5px;font-size:13px;">
         ${(pmFilters.search || '').trim() ? '以下是' : pmShowSoldOut ? '⬆️ 收起' : '⬇️ 展開'} 售完・下架商品 (${inactiveList.length})
         ${soldOpen ? '' : '<span style="color:var(--text-muted);font-weight:500;margin-left:6px;">— 點此展開</span>'}
       </td>
@@ -5933,15 +5949,15 @@ function renderPmBulkBar() {
   if (!bar) {
     bar = document.createElement('div');
     bar.id = 'pm-bulk-bar';
-    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#fff;border:2px solid #c9a84c;border-radius:14px;box-shadow:0 8px 24px rgba(26,46,37,.2);padding:12px 14px;z-index:9998;display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--gold);border-radius:14px;box-shadow:0 8px 24px rgba(var(--primary-rgb),.2);padding:12px 14px;z-index:9998;display:flex;align-items:center;gap:8px;flex-wrap:wrap;';
     document.body.appendChild(bar);
   }
   bar.innerHTML = `
-    <div style="font-weight:800;color:var(--primary);font-size:14px;flex:1;min-width:140px;">已選 <span style="color:#c9a84c;font-size:16px;">${pmBulkSelected.size}</span> 件</div>
+    <div style="font-weight:800;color:var(--primary);font-size:14px;flex:1;min-width:140px;">已選 <span style="color:var(--gold);font-size:16px;">${pmBulkSelected.size}</span> 件</div>
     <button onclick="pmBulkSelectAll()" class="btn btn-outline btn-sm" style="font-size:12px;">全選</button>
     <button onclick="pmBulkClearAll()" class="btn btn-outline btn-sm" style="font-size:12px;">清空</button>
-    <button onclick="pmBulkApplyFeatured(true)" class="btn btn-sm" style="background:#c9a84c;color:#fff;border:none;font-weight:800;">⭐ 設為強推</button>
-    <button onclick="pmBulkApplyFeatured(false)" class="btn btn-outline btn-sm" style="border-color:#c9a84c;color:#c9a84c;font-weight:700;">☆ 取消強推</button>
+    <button onclick="pmBulkApplyFeatured(true)" class="btn btn-sm" style="background:var(--gold);color:#fff;border:none;font-weight:800;">⭐ 設為強推</button>
+    <button onclick="pmBulkApplyFeatured(false)" class="btn btn-outline btn-sm" style="border-color:var(--gold);color:var(--gold);font-weight:700;">☆ 取消強推</button>
   `;
 }
 
@@ -6002,11 +6018,11 @@ function renderTagColorList() {
   const el = document.getElementById('tag-color-list');
   if (!el) return;
   if (_tcEditing.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;background:#faf7f2;border-radius:8px;">尚無標籤，點下方「＋ 新增標籤」開始</div>';
+    el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;background:var(--bg);border-radius:8px;">尚無標籤，點下方「＋ 新增標籤」開始</div>';
     return;
   }
   el.innerHTML = _tcEditing.map((t, i) => `
-    <div style="display:flex;gap:8px;align-items:center;padding:10px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;">
+    <div style="display:flex;gap:8px;align-items:center;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
       <input type="color" value="${t.color}" onchange="tcUpdate(${i},'color',this.value)" title="點擊挑選顏色" style="width:44px;height:36px;border:1px solid var(--border);padding:2px;cursor:pointer;border-radius:6px;background:#fff;flex-shrink:0;">
       <input type="text" value="${escapeHtml(t.name)}" oninput="tcUpdate(${i},'name',this.value)" maxlength="8" placeholder="標籤名稱" style="flex:1;min-width:80px;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;">
       <div style="padding:5px 12px;background:${t.color};color:#fff;border-radius:12px;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0;min-width:52px;text-align:center;letter-spacing:.3px;">${escapeHtml(t.name || '預覽')}</div>
@@ -6285,11 +6301,11 @@ function renderColorPaletteList() {
   const el = document.getElementById('color-palette-list');
   if (!el) return;
   if (_cpaEditing.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;background:#faf7f2;border-radius:8px;">尚無顏色資料<br><span style="font-size:11px;">建立第一個商品並加入顏色後，這裡就會出現</span></div>';
+    el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;background:var(--bg);border-radius:8px;">尚無顏色資料<br><span style="font-size:11px;">建立第一個商品並加入顏色後，這裡就會出現</span></div>';
     return;
   }
   el.innerHTML = _cpaEditing.map((c, i) => `
-    <div style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;">
+    <div style="display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
       <input type="color" value="${c.hex}" onchange="cpaUpdate(${i}, this.value)" title="調整色碼" style="width:40px;height:34px;border:1px solid var(--border);padding:2px;cursor:pointer;border-radius:6px;background:#fff;flex-shrink:0;">
       <div style="flex:1;min-width:0;">
         <div style="font-size:13px;font-weight:700;color:var(--primary);">${escapeHtml(c.name)}</div>
@@ -6389,7 +6405,7 @@ function renderBundlesList() {
   const el = document.getElementById('bundles-list');
   if (!el) return;
   if (_bundlesEditing.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;background:#faf7f2;border-radius:8px;">尚無組合價<br><span style="font-size:11px;">點下方「＋ 新增組合」開始，選要組合的商品 + 設定組合價</span></div>';
+    el.innerHTML = '<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13px;background:var(--bg);border-radius:8px;">尚無組合價<br><span style="font-size:11px;">點下方「＋ 新增組合」開始，選要組合的商品 + 設定組合價</span></div>';
     return;
   }
   el.innerHTML = _bundlesEditing.map((b, i) => {
@@ -6693,7 +6709,7 @@ function renderSizeGuidesList() {
       ? `<img src="${escapeAttr ? escapeAttr(url) : url}" alt="示意圖" style="max-width:100%;max-height:180px;border:1px solid var(--border);border-radius:6px;margin-top:6px;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div style="display:none;font-size:11px;color:var(--danger);margin-top:6px;">⚠️ 圖片載入失敗，請檢查 URL</div>`
       : '';
     return `
-      <div style="padding:10px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;">
+      <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
         <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px;">${t.label}</div>
         <input type="url" value="${escapeAttr ? escapeAttr(url) : url}" placeholder="https://res.cloudinary.com/.../image.jpg" oninput="guideUpdate('${t.code}', this.value)" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:monospace;">
         ${preview}
@@ -6803,7 +6819,7 @@ function renderCmList() {
   const el = document.getElementById('cm-list');
   if (!el) return;
   if (_cmEditing.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;background:#faf7f2;border-radius:8px;">尚無分類，點下方「＋ 新增空分類」開始</div>';
+    el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;background:var(--bg);border-radius:8px;">尚無分類，點下方「＋ 新增空分類」開始</div>';
     return;
   }
   // 目前有幾筆非刪除的（用來判斷 ↑↓ 是否 disable）
@@ -6831,7 +6847,7 @@ function renderCmList() {
     const arrowStyle = 'background:transparent;border:1px solid var(--border);color:var(--text-soft);padding:4px 8px;border-radius:6px;font-size:12px;cursor:pointer;flex-shrink:0;';
     const disabledStyle = 'opacity:.25;cursor:not-allowed;';
     return `
-      <div style="display:flex;gap:6px;align-items:center;padding:10px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;">
+      <div style="display:flex;gap:6px;align-items:center;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
         <div style="display:flex;flex-direction:column;gap:3px;flex-shrink:0;">
           <button type="button" onclick="cmMoveUp(${i})" ${isFirst ? 'disabled' : ''} title="上移" style="${arrowStyle}${isFirst ? disabledStyle : ''}padding:2px 6px;line-height:1;">▲</button>
           <button type="button" onclick="cmMoveDown(${i})" ${isLast ? 'disabled' : ''} title="下移" style="${arrowStyle}${isLast ? disabledStyle : ''}padding:2px 6px;line-height:1;">▼</button>
@@ -7058,7 +7074,7 @@ function openColorPickerFromPhoto() {
 function renderCpThumbs() {
   const el = document.getElementById('cp-thumbs');
   el.innerHTML = pmImages.map((src, i) => `
-    <div onclick="cpSelectImage(${i})" style="width:64px;height:64px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid ${_cpSelectedImgIdx === i ? 'var(--gold)' : 'transparent'};box-shadow:${_cpSelectedImgIdx === i ? '0 0 0 2px rgba(201,168,76,.3)' : '0 1px 3px rgba(0,0,0,.1)'};transition:.15s;">
+    <div onclick="cpSelectImage(${i})" style="width:64px;height:64px;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid ${_cpSelectedImgIdx === i ? 'var(--gold)' : 'transparent'};box-shadow:${_cpSelectedImgIdx === i ? '0 0 0 2px rgba(var(--gold-rgb),.3)' : '0 1px 3px rgba(0,0,0,.1)'};transition:.15s;">
       <img src="${escapeHtml(src)}" style="width:100%;height:100%;object-fit:cover;pointer-events:none;">
     </div>
   `).join('');
@@ -7432,11 +7448,11 @@ function openSwatchPicker(colorName) {
 function renderVariantOrderBar(type, arr) {
   if (!arr || arr.length < 2) return '';
   const label = type === 'color' ? '顏色' : '尺寸';
-  return `<div style="margin-top:10px;padding:8px 10px;background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.02));border-radius:8px;border:1px solid var(--gold-light);">
+  return `<div style="margin-top:10px;padding:8px 10px;background:linear-gradient(135deg,rgba(var(--gold-rgb),.08),rgba(var(--gold-rgb),.02));border-radius:8px;border:1px solid var(--gold-light);">
     <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">📋 已選${label}順序（就是客人在官網看到的順序）</div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;">
       ${arr.map((v, idx) => `
-        <span style="display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 10px;background:var(--gold);color:#fff;border-radius:14px;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(201,168,76,.3);">
+        <span style="display:inline-flex;align-items:center;gap:2px;padding:3px 4px 3px 10px;background:var(--gold);color:#fff;border-radius:14px;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(var(--gold-rgb),.3);">
           <span style="opacity:.75;font-size:10px;">${idx + 1}.</span> ${v}
           ${idx > 0 ? `<button type="button" onclick="movePmVariant('${type}', ${idx}, -1)" style="background:rgba(255,255,255,.28);border:none;color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;line-height:1;margin-left:3px;padding:0;" title="往前移">◀</button>` : ''}
           ${idx < arr.length - 1 ? `<button type="button" onclick="movePmVariant('${type}', ${idx}, 1)" style="background:rgba(255,255,255,.28);border:none;color:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:11px;line-height:1;padding:0;" title="往後移">▶</button>` : ''}
@@ -7530,7 +7546,7 @@ function renderPmStockMatrix() {
       const effectivePreorder = colorIsPreorder || isVariantPreorder;
       const preBadge = colorIsPreorder
         ? `<span title="此色整個設為預購" style="display:inline-block;margin-top:2px;padding:1px 5px;background:#f5f0e4;color:#8B6F47;border-radius:5px;font-size:9px;font-weight:700;cursor:not-allowed;opacity:.7;">🎀 此色</span>`
-        : `<span onclick="togglePmPreorderVariant('${key.replace(/'/g,"\\'")}')" title="${isVariantPreorder?'此規格預購中（點取消）':'設為此規格預購'}" style="display:inline-block;margin-top:2px;padding:1px 5px;border-radius:5px;font-size:9px;cursor:pointer;${isVariantPreorder?'background:linear-gradient(135deg,#8B6F47,#A68968);color:#fff;font-weight:800;':'background:#faf7f2;color:#8B6F47;border:1px dashed #8B6F47;'}">${isVariantPreorder?'🎀 預購':'🎀'}</span>`;
+        : `<span onclick="togglePmPreorderVariant('${key.replace(/'/g,"\\'")}')" title="${isVariantPreorder?'此規格預購中（點取消）':'設為此規格預購'}" style="display:inline-block;margin-top:2px;padding:1px 5px;border-radius:5px;font-size:9px;cursor:pointer;${isVariantPreorder?'background:linear-gradient(135deg,#8B6F47,#A68968);color:#fff;font-weight:800;':'background:var(--bg);color:#8B6F47;border:1px dashed #8B6F47;'}">${isVariantPreorder?'🎀 預購':'🎀'}</span>`;
       html += `<td style="${effectivePreorder?'background:#fff8f0;':''}"><input type="number" min="0" value="${v}" class="${cls}"
         data-key="${key}"
         oninput="pmStockMap['${key.replace(/'/g,"\\'")}']=parseInt(this.value)||0;updatePmStockMatrixTotals();updatePmStockHint();this.className=(parseInt(this.value)||0)===0?'zero':(parseInt(this.value)||0)<=5?'low':'';">
@@ -7911,7 +7927,7 @@ function renderPmMeasurements() {
   // 類型 = 空 → 提示選擇即可
   if (!type) {
     el.innerHTML = typeSelector + `
-      <div style="padding:14px;background:#faf7f2;border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);font-size:12px;text-align:center;">
+      <div style="padding:14px;background:var(--bg);border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);font-size:12px;text-align:center;">
         👆 選商品類型後，會顯示對應的實測欄位（上衣就是胸圍/肩寬/衣長...）
       </div>
     `;
@@ -7921,7 +7937,7 @@ function renderPmMeasurements() {
   const sizes = (pmSizes && pmSizes.length > 0) ? pmSizes : [];
   if (sizes.length === 0) {
     el.innerHTML = typeSelector + `
-      <div style="padding:14px;background:#faf7f2;border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);font-size:12px;text-align:center;">
+      <div style="padding:14px;background:var(--bg);border:1px dashed var(--border);border-radius:8px;color:var(--text-muted);font-size:12px;text-align:center;">
         👆 請先在上方「尺寸」區塊填寫尺碼（例：S/M/L），這裡才會出現表格
       </div>
     `;
@@ -7931,7 +7947,7 @@ function renderPmMeasurements() {
   const elastic = pmMeasurements.elastic || '';
   // 全局彈性輸入
   let html = typeSelector + `
-    <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fffbf0;border:1px solid var(--gold);border-radius:8px;margin-bottom:10px;flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--tint);border:1px solid var(--gold);border-radius:8px;margin-bottom:10px;flex-wrap:wrap;">
       <span style="font-size:13px;font-weight:700;color:var(--primary);">✨ 彈性範圍</span>
       <span style="font-size:11px;color:var(--text-muted);">（整件共用、彈性布料才填）</span>
       <div style="margin-left:auto;display:flex;align-items:center;gap:4px;">
@@ -8059,7 +8075,7 @@ function renderModelPhotos() {
   const el = document.getElementById('pm-model-photos');
   if (!el) return;
   if (pmModelPhotos.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;background:#faf7f2;border:1px dashed var(--border);border-radius:8px;">尚無示範照，點下方「📷 新增示範照」或「🔗 加入網址」開始</div>';
+    el.innerHTML = '<div style="text-align:center;padding:16px;color:var(--text-muted);font-size:12px;background:var(--bg);border:1px dashed var(--border);border-radius:8px;">尚無示範照，點下方「📷 新增示範照」或「🔗 加入網址」開始</div>';
     return;
   }
   el.innerHTML = pmModelPhotos.map((m, i) => {
@@ -8068,7 +8084,7 @@ function renderModelPhotos() {
       `<option value="${bt.code}"${m.bodyType === bt.code ? ' selected' : ''}>${bt.label}（${bt.desc}）</option>`
     ).join('');
     return `
-      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:#faf7f2;border:1px solid var(--border);border-radius:8px;">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;">
         <div style="width:72px;height:96px;border-radius:6px;background:url('${(m.url||'').replace(/'/g, "\\'")}') center/cover, var(--surface2);flex-shrink:0;border:1px solid var(--border);cursor:pointer;position:relative;" onclick="showImagePreview('${(m.url||'').replace(/'/g, "\\'")}','示範照')">
           ${isDataUrl ? '<div style="position:absolute;top:2px;left:2px;background:#f59e0b;color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;font-weight:700;">未上傳</div>' : ''}
         </div>
@@ -10275,7 +10291,7 @@ function showImportReview() {
   const conflictCount = data.items.filter(it => it._status === 'conflict').length;
 
   body.innerHTML = `
-    <div style="background:linear-gradient(135deg,#fffbf0,#fff);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
+    <div style="background:linear-gradient(135deg,var(--tint),#fff);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;">
       <div style="font-weight:700;color:var(--primary);margin-bottom:6px;">
         🏬 寄賣商：${data.vendorName || '(未提供)'}
         ${vendor ? '<span class="badge badge-green" style="margin-left:6px;">✓ 已存在</span>' : '<span class="badge badge-orange" style="margin-left:6px;">⚠ 需要先建立寄賣商</span>'}
@@ -10289,7 +10305,7 @@ function showImportReview() {
     </div>
 
     ${!vendor ? `
-      <div style="background:#fffbf0;border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;">
+      <div style="background:var(--tint);border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12px;">
         <strong>⚠ 找不到此寄賣商：</strong><br>
         系統會自動建立寄賣商「${data.vendorName || '(未命名)'}」<br>
         匯入後請到寄賣商編輯內填寫月租金、聯絡人等資料。
@@ -10555,7 +10571,7 @@ function renderStockTakeTable() {
           : `<span class="badge badge-red">▼ 短 ${Math.abs(diff)}</span>`;
 
     return `
-      <tr style="border-top:1px solid var(--border);${diff !== 0 && it.countedQty !== null ? 'background:#fffbf0;' : ''}">
+      <tr style="border-top:1px solid var(--border);${diff !== 0 && it.countedQty !== null ? 'background:var(--tint);' : ''}">
         <td style="padding:8px 10px;">
           <div style="font-weight:600;color:var(--primary);">${p.name}</div>
           ${p.cat ? `<div style="font-size:11px;color:var(--text-muted);">${p.cat}</div>` : ''}
@@ -10568,7 +10584,7 @@ function renderStockTakeTable() {
         <td style="padding:8px 10px;text-align:right;">
           <input type="number" value="${it.countedQty === null ? '' : it.countedQty}" placeholder="—" min="0"
             onchange="updateCount('${p.id}', this.value)"
-            style="width:70px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;font-size:13px;text-align:right;font-weight:700;${it.countedQty !== null && diff !== 0 ? 'border-color:var(--warning);background:#fffbf0;' : ''}">
+            style="width:70px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;font-size:13px;text-align:right;font-weight:700;${it.countedQty !== null && diff !== 0 ? 'border-color:var(--warning);background:var(--tint);' : ''}">
         </td>
         <td style="padding:8px 10px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:${diff === null ? 'var(--text-muted)' : diff === 0 ? 'var(--success)' : diff > 0 ? 'var(--success)' : 'var(--danger)'};">${diff === null ? '—' : (diff > 0 ? '+' : '') + diff}</td>
         <td style="padding:8px 10px;text-align:center;">${status}</td>
@@ -11009,7 +11025,7 @@ function renderTrend() {
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
       <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:8px;padding:12px;text-align:center;color:#fff;">
         <div style="font-size:10px;opacity:.7;letter-spacing:1px;">${cfg.emoji} 總${cfg.label}</div>
-        <div style="font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:2px;">${cfg.format(totalVal)}</div>
+        <div style="font-size:20px;font-weight:900;color:var(--on-dark);font-variant-numeric:tabular-nums;margin-top:2px;">${cfg.format(totalVal)}</div>
         ${changePct !== null ? `
           <div style="font-size:10px;margin-top:2px;color:${changePct >= 0 ? '#a5e18b' : '#ffb1b1'};">
             ${changePct >= 0 ? '▲' : '▼'} vs 上週同期 ${Math.abs(changePct)}%
@@ -11021,7 +11037,7 @@ function renderTrend() {
         <div style="font-size:20px;font-weight:900;color:var(--primary);font-variant-numeric:tabular-nums;margin-top:2px;">${cfg.format(avgVal)}</div>
         <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">有交易 ${daysWithData.length}/${dates.length} 日</div>
       </div>
-      <div style="background:${bestDay.value > 0 ? 'linear-gradient(135deg,#fffbf0,#fff)' : 'var(--bg)'};border:1px solid ${bestDay.value > 0 ? 'var(--gold)' : 'var(--border)'};border-radius:8px;padding:12px;text-align:center;">
+      <div style="background:${bestDay.value > 0 ? 'linear-gradient(135deg,var(--tint),#fff)' : 'var(--bg)'};border:1px solid ${bestDay.value > 0 ? 'var(--gold)' : 'var(--border)'};border-radius:8px;padding:12px;text-align:center;">
         <div style="font-size:10px;color:var(--text-muted);letter-spacing:1px;">🏆 最高日</div>
         <div style="font-size:20px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:2px;">${bestDay.value > 0 ? cfg.format(bestDay.value) : '—'}</div>
         <div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${bestDay.value > 0 ? `${bestDay.label} 週${bestDay.weekday}` : '尚無資料'}</div>
@@ -11031,7 +11047,7 @@ function renderTrend() {
     ${useVerticalBars ? renderVerticalBars(days, maxVal, cfg) : renderHorizontalRows(days, maxVal, cfg)}
 
     ${totalVal > 0 ? `
-      <div style="margin-top:14px;padding:12px 16px;background:linear-gradient(135deg,#fffbf0,#fff);border-left:3px solid var(--gold);border-radius:6px;font-size:12px;color:var(--primary);line-height:1.7;">
+      <div style="margin-top:14px;padding:12px 16px;background:linear-gradient(135deg,var(--tint),#fff);border-left:3px solid var(--gold);border-radius:6px;font-size:12px;color:var(--primary);line-height:1.7;">
         💡 <strong>洞察</strong>：
         ${bestDay.value > 0 ? `${cfg.label}最佳日是 <strong>${bestDay.label}（週${bestDay.weekday}）</strong> 達 <strong style="color:var(--gold);">${cfg.format(bestDay.value)}</strong>` : ''}
         ${worstDay ? `；最低是 ${worstDay.label}（${cfg.format(worstDay.value)}）` : ''}
@@ -11062,7 +11078,7 @@ function renderVerticalBars(days, maxVal, cfg) {
                 <!-- 上週同日（淡灰對比） -->
                 ${d.lastValue > 0 ? `<div style="width:40%;height:${lastHeightPct}%;background:linear-gradient(180deg,#d0d0d0,#e5e5e5);border-radius:3px 3px 0 0;opacity:.6;" title="上週同日 ${cfg.format(d.lastValue)}"></div>` : ''}
                 <!-- 本日長條 -->
-                ${d.value > 0 ? `<div style="width:${d.lastValue > 0 ? '40%' : '70%'};height:${heightPct}%;background:linear-gradient(180deg,${cfg.color},${isBest ? 'var(--gold-light)' : cfg.color});border-radius:4px 4px 0 0;box-shadow:0 -2px 6px rgba(201,168,76,.2);position:relative;">
+                ${d.value > 0 ? `<div style="width:${d.lastValue > 0 ? '40%' : '70%'};height:${heightPct}%;background:linear-gradient(180deg,${cfg.color},${isBest ? 'var(--gold-light)' : cfg.color});border-radius:4px 4px 0 0;box-shadow:0 -2px 6px rgba(var(--gold-rgb),.2);position:relative;">
                   ${isBest ? '<div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:12px;">🏆</div>' : ''}
                   ${d.isToday ? '<div style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);color:#fff;font-size:8px;font-weight:700;">今</div>' : ''}
                 </div>` : `<div style="width:70%;height:2px;background:var(--border);border-radius:2px;"></div>`}
@@ -11096,7 +11112,7 @@ function renderHorizontalRows(days, maxVal, cfg) {
         const diff = d.value - d.lastValue;
         const diffPct = d.lastValue > 0 ? Math.round(diff / d.lastValue * 100) : null;
         return `
-          <div style="display:grid;grid-template-columns:60px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--surface2);${d.isToday ? 'background:linear-gradient(90deg,rgba(201,168,76,.08),transparent);' : ''}">
+          <div style="display:grid;grid-template-columns:60px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--surface2);${d.isToday ? 'background:linear-gradient(90deg,rgba(var(--gold-rgb),.08),transparent);' : ''}">
             <div>
               <div style="font-size:11px;color:var(--primary);font-weight:${d.isToday ? '800' : '600'};${d.isToday ? 'color:var(--gold);' : ''}">${d.label}</div>
               <div style="font-size:9px;color:var(--text-muted);">週${d.weekday}${d.isToday ? '·今' : ''}</div>
@@ -11240,7 +11256,7 @@ function renderReport() {
         <div class="sc-sub">尚無資料</div>
       `}
     </div>
-    <div class="stat-card" style="background:linear-gradient(135deg,#faf3eb,#f5ead6);border:1px solid #c9a84c;">
+    <div class="stat-card" style="background:linear-gradient(135deg,var(--tint),var(--surface2));border:1px solid var(--gold);">
       <div class="sc-label" style="color:#8B6F47;">👗 本月自用</div>
       <div class="sc-value" style="color:#8B6F47;">${monthSelfUseQty} 件</div>
       <div class="sc-sub" style="color:#8B6F47;">原價 ${fmt(monthSelfUseTotal)} · 累計 ${totalSelfUseCount} 筆</div>
@@ -11277,7 +11293,7 @@ function renderReport() {
       <td style="font-family:monospace;font-size:12px;color:var(--text-muted);">${t.date}</td>
       <td>${t.memberName === '非會員' ? '<span style="color:var(--text-muted);">非會員</span>' : '<strong>'+escapeHtml(t.memberName)+'</strong>'}</td>
       <td style="max-width:240px;">${t.items.map(i=>escapeHtml(i.name+' ×'+i.qty)).join('、')}</td>
-      <td><span class="badge" style="background:${t.isSelfUse?'#faf3eb':'#eef1f5'};color:${t.isSelfUse?'#8B6F47':'var(--primary)'};${t.isSelfUse?'border:1px solid #c9a84c;':''}">${payMethodLabel(t.payMethod)}</span></td>
+      <td><span class="badge" style="background:${t.isSelfUse?'#faf3eb':'#eef1f5'};color:${t.isSelfUse?'#8B6F47':'var(--primary)'};${t.isSelfUse?'border:1px solid var(--gold);':''}">${payMethodLabel(t.payMethod)}</span></td>
       <td style="font-weight:800;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;">${fmt(t.total)}</td>
       <td style="text-align:right;font-variant-numeric:tabular-nums;">
         <span style="font-weight:700;color:${profit>=0?'var(--success)':'var(--danger)'};">${fmt(profit)}</span>
@@ -12114,7 +12130,7 @@ function openMergePreviewModal(preview) {
         組 ${i+1} · 📱 0${g.phoneKey}
       </div>
       <!-- 主帳號 -->
-      <div style="padding:12px 14px;background:linear-gradient(90deg,#fffbf0,#fff);border-left:4px solid var(--gold);">
+      <div style="padding:12px 14px;background:linear-gradient(90deg,var(--tint),#fff);border-left:4px solid var(--gold);">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
             <span style="background:var(--gold);color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-right:8px;">★ 主帳號</span>
@@ -13271,7 +13287,7 @@ function renderPickerCard(p, isSelected, mode) {
   if (p.colors && p.colors.length) variants.push(p.colors.slice(0, 3).join(' · '));
   if (p.sizes && p.sizes.length) variants.push(p.sizes.join('/'));
   const handler = mode === 'swap' ? 'swapSelectProduct' : 'addItemSelectProduct';
-  const borderStyle = isSelected ? 'border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,168,76,.35);' : '';
+  const borderStyle = isSelected ? 'border-color:var(--gold);box-shadow:0 0 0 2px rgba(var(--gold-rgb),.35);' : '';
   const stockLabel = isFullPre
     ? '🎀 預購'
     : (preColors.length > 0 && totalStock === 0
@@ -14118,7 +14134,7 @@ function escapeAttrOO(s) { return escapeHtmlOO(s).replace(/'/g, '&#39;'); }
 <!-- ★ M5 對話 modal -->
 <div id="chatModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;padding:16px;">
   <div style="background:#fff;border-radius:14px;max-width:500px;width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-    <div style="padding:14px 18px;background:var(--primary);color:var(--gold);display:flex;justify-content:space-between;align-items:center;">
+    <div style="padding:14px 18px;background:var(--primary);color:var(--on-dark);display:flex;justify-content:space-between;align-items:center;">
       <div style="font-weight:700;font-size:14px;letter-spacing:1px;">💬 訂單對話 <span id="chatModalOrderNo" style="font-family:'Menlo',monospace;font-size:12px;opacity:0.8;"></span></div>
       <button onclick="closeOrderChat()" style="background:transparent;border:none;color:var(--gold);font-size:20px;cursor:pointer;width:32px;height:32px;border-radius:16px;">✕</button>
     </div>
@@ -14126,7 +14142,7 @@ function escapeAttrOO(s) { return escapeHtmlOO(s).replace(/'/g, '&#39;'); }
       <div style="text-align:center;color:#999;font-size:12px;padding:40px 20px;">載入中...</div>
     </div>
     <!-- 💬 罐頭訊息 chip 排 -->
-    <div style="padding:8px 12px;border-top:1px solid #eee;background:#faf7f2;display:flex;align-items:center;gap:6px;">
+    <div style="padding:8px 12px;border-top:1px solid #eee;background:var(--bg);display:flex;align-items:center;gap:6px;">
       <div id="quickReplyChips" style="flex:1;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;"></div>
       <button onclick="openQuickReplyManager()" title="管理罐頭訊息" style="flex-shrink:0;background:#fff;border:1px solid #ccc;color:#666;width:30px;height:30px;border-radius:15px;cursor:pointer;font-size:13px;">⚙</button>
     </div>
@@ -14165,7 +14181,7 @@ function escapeAttrOO(s) { return escapeHtmlOO(s).replace(/'/g, '&#39;'); }
 
 <!-- 🔝 一鍵回頂部 (v2.9.14) -->
 <button id="back-to-top-btn" onclick="scrollActivePageToTop()" title="回到頂部" aria-label="回到頂部"
-  style="position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;box-shadow:0 4px 16px rgba(26,46,37,.35);cursor:pointer;font-size:22px;line-height:1;z-index:999;display:none;align-items:center;justify-content:center;transition:transform .2s,opacity .2s;opacity:0;">
+  style="position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border:none;box-shadow:0 4px 16px rgba(var(--primary-rgb),.35);cursor:pointer;font-size:22px;line-height:1;z-index:999;display:none;align-items:center;justify-content:center;transition:transform .2s,opacity .2s;opacity:0;">
   ↑
 </button>
 <script>
