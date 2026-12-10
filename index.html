@@ -1023,6 +1023,158 @@
     pointer-events: none;
     font-weight: 700;
   }
+  /* ══ 商品管理頁新版面（pmx）══ */
+  .pmx-head { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pmx-more { position:relative; }
+  .pmx-more > summary { list-style:none; }
+  .pmx-more > summary::-webkit-details-marker { display:none; }
+  .pmx-menu { position:absolute; right:0; top:calc(100% + 6px); z-index:30; background:#fff; border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-lg); padding:6px; min-width:180px; }
+  .pmx-menu button { display:block; width:100%; text-align:left; padding:11px 12px; border:none; background:transparent; border-radius:7px; font:600 13px/1.3 inherit; font-family:inherit; color:var(--primary); cursor:pointer; }
+  .pmx-menu button:hover { background:var(--surface2); }
+  .pmx-menu button.danger { color:var(--danger); }
+  .pmx-filter { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px; }
+  .pmx-row { display:flex; gap:8px; align-items:center; }
+  .pmx-search { flex:1; min-width:0; height:40px; padding:0 14px; border:1px solid var(--border); border-radius:8px; font-size:14px; font-family:inherit; background:var(--bg); }
+  .pmx-search:focus { outline:2px solid var(--gold); outline-offset:-1px; background:#fff; }
+  #products-page #pm-type-tabs { display:flex; gap:2px; padding:3px; background:var(--bg); border:1px solid var(--border); border-radius:8px; flex:none; }
+  #products-page #pm-type-tabs button { flex:none !important; padding:7px 12px !important; white-space:nowrap; }
+  #products-page #pm-filter-cats { flex-wrap:nowrap !important; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  #products-page #pm-filter-cats::-webkit-scrollbar { display:none; }
+  #products-page #pm-filter-cats button { flex:none; }
+  .pmx-adv { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pmx-adv select { height:34px; padding:0 8px; border:1px solid var(--border); border-radius:8px; font-size:13px; font-family:inherit; background:#fff; }
+  .pmx-adv .sp { flex:1; }
+  .pmx-toggle { display:none; }
+  #products-table td { padding:9px 12px; }
+  #products-table th { padding:10px 12px; white-space:nowrap; }
+  #products-table .pmx-name { font-size:14px; line-height:1.35; color:var(--primary); cursor:pointer; }
+  #products-table .pmx-name:hover { text-decoration:underline; text-decoration-color:var(--gold); }
+  #products-table .pmx-sub { font-size:12px; color:var(--text-muted); line-height:1.5; margin-top:2px; }
+  #products-table .pmx-tags { display:flex; flex-wrap:wrap; gap:4px; max-width:190px; }
+  #products-table .pmx-tagbtn { padding:2px 8px; border-radius:10px; font-size:11px; font-family:inherit; border:1px solid var(--border); background:#fff; color:var(--text-muted); cursor:pointer; white-space:nowrap; }
+  #products-table .badge { white-space:nowrap; }
+  #products-table .pmx-shop { padding:5px 10px; border-radius:8px; font-size:12px; font-weight:600; font-family:inherit; cursor:pointer; white-space:nowrap; border:1px solid var(--border); background:#fff; color:var(--text-muted); }
+  #products-table .pmx-shop.on { background:#eef5f0; border-color:#cfe2d6; color:#2d6a4a; }
+  #products-table .pmx-ops { display:inline-flex; gap:6px; align-items:center; }
+  #products-table .pmx-edit { height:34px; padding:0 14px; background:var(--primary); color:#fff; border:none; border-radius:7px; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .pmx-hint { padding:12px 16px; text-align:center; font-size:13px; background:#fffbf0; color:var(--text); }
+  .pmx-hint button { margin-left:8px; padding:6px 14px; border-radius:8px; border:none; background:var(--gold); color:#fff; font-weight:700; font-family:inherit; font-size:13px; cursor:pointer; }
+  @media (max-width: 1100px) and (min-width: 769px) {
+    #products-table td, #products-table th { padding-left:8px; padding-right:8px; }
+  }
+  @media (max-width: 768px) {
+    #products-page .page-header { margin-bottom:12px; }
+    .pmx-head { width:100%; gap:6px; flex-wrap:nowrap; }
+    .pmx-head .btn { padding:9px 10px; white-space:nowrap; }
+    .pmx-head > .btn-primary { flex:1; justify-content:center; order:-1; }
+    .pmx-filter { padding:10px; gap:8px; }
+    .pmx-row { flex-wrap:wrap; }
+    .pmx-search { flex:1 1 0; font-size:16px; }
+    .pmx-toggle { display:inline-flex; height:40px; flex:none; }
+    #products-page #pm-type-tabs { width:100%; order:3; }
+    #products-page #pm-type-tabs button { flex:1 !important; }
+    .pmx-filter:not(.open) .pmx-adv, .pmx-filter:not(.open) #pm-filter-tags { display:none !important; }
+    #products-page .table-wrap { background:transparent; border:none; box-shadow:none; overflow:visible; }
+    #products-table { min-width:0; display:block; }
+    #products-table thead { display:none; }
+    #products-table tbody { display:block; }
+    #products-table tr.pmx-tr { display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:4px 10px; align-items:center; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px; }
+    #products-table tr.pmx-tr td { display:block; padding:0 !important; border:none; background:transparent !important; box-shadow:none !important; position:static !important; }
+    #products-table .c-img { grid-area:1/1/3/2; align-self:start; }
+    #products-table .c-name { grid-area:1/2/3/3; }
+    #products-table .c-price { grid-area:1/3; text-align:right; font-size:15px; }
+    #products-table .c-stock { grid-area:2/3; text-align:right; }
+    #products-table .c-tags { grid-area:3/1/4/3; margin-top:4px; }
+    #products-table .c-tags .pmx-tags { max-width:none; }
+    #products-table .c-cat { grid-area:4/1/5/4; justify-self:start; margin-top:4px; }
+    #products-table .c-cat select { width:92px; }
+    #products-table .c-shop { grid-area:3/3; margin-top:4px; text-align:right; }
+    #products-table .c-star { grid-area:4/1/5/4; justify-self:start; margin:4px 0 0 100px; }
+    #products-table tr:has(.pm-bulk-check) .c-star { display:none; }
+    #products-table .c-ops { grid-area:4/1/5/4; justify-self:end; margin-top:4px; }
+    #products-table .c-star button, #products-table .pmx-ops > button { min-height:40px !important; min-width:40px !important; }
+    #products-table .c-shop button, #products-table .c-cat select { min-height:36px; }
+    #products-table tr:not(.pmx-tr), #products-table tr:not(.pmx-tr) td { display:block; }
+    /* 收銀頁：購物車空的時候不佔位子，多看到一排商品 */
+    .cart-items:has(> .empty-state) { display:none; }
+  }
+  /* ══ 收銀頁新版面（posx）══ */
+  .cat-bar { scrollbar-width:none; }
+  .cat-bar::-webkit-scrollbar { display:none; }
+  .cat-btn { padding:8px 14px; font-size:13px; flex:none; }
+  .product-grid { grid-template-columns:repeat(auto-fill, minmax(156px, 1fr)); gap:10px; grid-auto-rows:max-content; }
+  .product-card { padding:0 0 10px; overflow:hidden; }
+  .product-card > *:not(.p-thumb):not(.cart-badge) { margin-left:10px; margin-right:10px; }
+  .product-card > *:first-child:not(.p-thumb):not(.cart-badge) { margin-top:10px; }
+  .product-card .p-thumb { height:136px; border:none; border-radius:0; margin-bottom:8px; background-position:center 30%; }
+  .product-card .p-name { font-size:13px; line-height:1.35; margin-bottom:3px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .product-card .p-variants { font-size:11px; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .product-card .p-price { font-size:16px; color:var(--primary); }
+  .product-card .p-stock, .product-card.low-stock .p-stock { font-size:11px; font-weight:500; color:var(--text-muted); }
+  .product-card.low-stock:not(.in-cart) { border-color:var(--border); }
+  .product-card.in-cart { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); background:#fff; }
+  .product-card .cart-badge { z-index:2; min-width:26px; height:26px; border-radius:13px; font-size:13px; }
+  .product-card .show-customer-btn { width:34px; height:34px; bottom:6px; right:6px; }
+
+  .pos-right { width:360px; }
+  .cart-head-row h3 { font-size:15px; }
+  .cart-member-row input { font-size:13px; padding:8px 28px 8px 10px; }
+  .cart-items { padding:2px 14px; min-height:0; }
+  .cart-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:4px 6px; align-items:center; padding:9px 0; }
+  .cart-item .ci-info { grid-area:1/1/3/2; }
+  .cart-item .ci-price { grid-area:1/2/2/4; width:auto; font-size:15px; }
+  .cart-item .ci-qty { grid-area:2/2; }
+  .cart-item .ci-del { grid-area:2/3; width:32px; height:32px; font-size:15px; }
+  .cart-item .ci-name { font-size:13px; line-height:1.35; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .cart-item .ci-variant { font-size:12px; margin-top:2px; }
+  .cart-item .ci-qty button { width:32px; height:32px; border-radius:7px; font-size:15px; }
+  .cart-item .ci-qty span { width:26px; font-size:15px; }
+
+  .posx-promo { display:block; padding:0 14px; }
+  .posx-promo > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; min-height:38px; font-size:13px; font-weight:600; color:var(--primary); }
+  .posx-promo > summary::-webkit-details-marker { display:none; }
+  .posx-promo > summary::before { content:'＋'; color:var(--gold); font-weight:900; }
+  .posx-promo[open] > summary::before { content:'－'; }
+  .posx-promo #posx-promo-sum { margin-left:auto; font-size:12px; color:var(--success); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:170px; }
+  .posx-promo .promo-row { margin-bottom:8px; }
+  .posx-promo .promo-row label { width:40px; font-size:12px; }
+  .posx-promo .promo-row select, .posx-promo .promo-row input[type=number], .posx-promo .promo-row input[type=text] { min-height:34px; font-size:13px; }
+  .cart-totals.posx-solo { display:none; }
+  .total-row { font-size:13px; }
+  .grand-display { display:flex; align-items:center; justify-content:space-between; padding:9px 16px; }
+  .grand-label { font-size:13px; letter-spacing:1px; }
+  .grand-amount { font-size:30px; margin:0; letter-spacing:0; }
+  .pay-btn { min-height:40px; font-size:12px; color:var(--text); background:#fff; }
+  .pay-btn.active.posx-self { background:#8B6F47; border-color:#8B6F47; }
+  .quick-cash { margin-bottom:6px; }
+  .quick-btn { min-height:36px; font-size:12px; }
+  .cash-row { gap:6px; margin-bottom:8px; }
+  .cash-row input { min-width:0; width:0; flex:1 1 0; height:40px; font-size:17px; }
+  .cash-row .clear-cash { width:32px; height:40px; }
+  .cash-row .change-chip { flex:1.1 1 0; margin:0; height:40px; display:flex; align-items:center; justify-content:center; padding:0 6px; font-size:15px; white-space:nowrap; }
+  .checkout-btn { min-height:50px; font-size:17px; }
+  @media (max-width: 1100px) and (min-width: 769px) {
+    .pos-right { width:330px; }
+    .product-grid { grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
+    .pos-toolbar .barcode-wrap { flex:0 0 190px; }
+  }
+  @media (max-width: 768px) {
+    .pos-right { width:100%; }
+    .product-grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; padding:8px; }
+    .product-card { padding:0 0 8px; }
+    .product-card .p-thumb { height:130px; }
+    .product-card .p-name { font-size:13px; }
+    .cat-btn { padding:8px 13px; }
+    .cart-item { padding:8px 0; }
+    .cart-items { padding:2px 12px; max-height:25vh; }
+    .cart-items:has(> .empty-state) { display:none; }
+    .promo-row select, .promo-row input[type=number], .promo-row input[type=text], .cart-member-row input, .pos-toolbar .barcode-wrap input, .pos-toolbar .search-wrap input { font-size:16px !important; }
+    .pay-btn { min-height:44px; font-size:12px; }
+    .quick-cash { grid-template-columns:repeat(5, 1fr); }
+    .quick-btn { min-height:42px; font-size:12px; }
+    .cash-row input, .cash-row .clear-cash, .cash-row .change-chip { height:46px; }
+    body.checkout-sheet-open .grand-display { padding:12px 16px; }
+  }
 </style>
 <!-- 🏷 條碼產生器（JsBarcode）for 標籤列印 v2.9.50 -->
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -1134,7 +1286,8 @@
             <h3>結帳明細</h3>
             <button class="checkout-sheet-close" onclick="closeCheckoutSheet()" aria-label="關閉">✕</button>
           </div>
-        <div class="cart-promo">
+        <details class="cart-promo posx-promo" id="posx-promo">
+          <summary>折扣・優惠券・備註 <span id="posx-promo-sum"></span></summary>
           <div class="promo-row">
             <label>折扣</label>
             <select id="disc-type" onchange="calcTotals()">
@@ -1151,9 +1304,9 @@
           </div>
           <div class="promo-row">
             <label>備註</label>
-            <input type="text" id="order-note" placeholder="訂單備註（選填）">
+            <input type="text" id="order-note" oninput="posxSync()" placeholder="訂單備註（選填）">
           </div>
-        </div>
+        </details>
         <div class="cart-totals">
           <div class="total-row"><span>小計</span><span class="amount" id="t-sub">$0</span></div>
           <div class="total-row discount" id="bundle-row" style="display:none;flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;align-items:center;"><span>🎁 組合價</span><span class="amount" id="t-bundle">-$0</span></div><div id="bundle-detail" style="font-size:10px;color:var(--text-muted);text-align:right;margin-top:2px;line-height:1.4;"></div></div>
@@ -1170,7 +1323,7 @@
             <button class="pay-btn active" onclick="setPayMethod('cash', this)">💵 現金</button>
             <button class="pay-btn" onclick="setPayMethod('transfer', this)">📲 匯款</button>
             <button class="pay-btn" onclick="setPayMethod('line', this)">🟢 LINE Pay</button>
-            <button class="pay-btn" onclick="setPayMethod('selfuse', this)" style="background:#faf3eb;border-color:#c9a84c;color:#8B6F47;">👗 自用</button>
+            <button class="pay-btn posx-self" onclick="setPayMethod('selfuse', this)">👗 自用</button>
           </div>
           <div id="cash-section">
             <div class="quick-cash">
@@ -1184,8 +1337,9 @@
               <label>收款 $</label>
               <input type="number" id="cash-input" placeholder="0" min="0" oninput="calcChange()">
               <button class="clear-cash" onclick="clearCash()" title="清除收款">×</button>
+              <div class="change-chip" id="change-display">找零 $0</div>
             </div>
-            <div class="change-chip" id="change-display">找零 $0</div>
+            
           </div>
           <button class="checkout-btn" id="checkout-btn" onclick="doCheckout()">結　帳</button>
         </div>
@@ -1199,33 +1353,36 @@
       <div class="page-content">
         <div class="page-header">
           <div class="page-title"><span class="title-bar"></span>👗 商品管理</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <div class="pmx-head">
             <button class="btn btn-outline" onclick="openBatchModal()">📦 批次新增</button>
-            <button class="btn btn-outline" onclick="bulkOnlineShop(true)" title="將所有商品標記為官網上架" style="border-color:var(--gold);color:var(--gold);">🛒 全部上架</button>
-            <button class="btn btn-outline" onclick="bulkOnlineShop(false)" title="將所有商品從官網下架">☐ 全部下架</button>
             <button class="btn btn-outline" onclick="openManagementCenter()" title="標籤、分類、商品顏色統一管理">⚙️ 管理中心</button>
+            <details class="pmx-more" id="pmx-more">
+              <summary class="btn btn-outline">⋯ 更多</summary>
+              <div class="pmx-menu" onclick="document.getElementById('pmx-more').open=false">
+                <button onclick="bulkOnlineShop(true)">🛒 全部商品上架官網</button>
+                <button class="danger" onclick="bulkOnlineShop(false)">全部商品從官網下架</button>
+              </div>
+            </details>
             <button class="btn btn-primary" onclick="openProductModal()">＋ 新增商品</button>
           </div>
         </div>
         <!-- 🔍 商品篩選工具列 -->
-        <div style="background:#faf7f2;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px;">
-          <!-- 第 0 列：類型 tab（全部 / 一般 / 🎀 預購）-->
-          <div id="pm-type-tabs" style="display:flex;gap:6px;margin-bottom:8px;padding:4px;background:#fff;border:1px solid var(--border);border-radius:8px;">
+        <div class="pmx-filter" id="pmx-filter">
+          <div class="pmx-row">
+            <input type="text" id="pm-filter-search" class="pmx-search" placeholder="🔍 搜尋商品名稱 / 款號 / 條碼" oninput="applyPmFilters()">
+            <button class="btn btn-outline pmx-toggle" onclick="document.getElementById('pmx-filter').classList.toggle('open')">篩選</button>
+            <div id="pm-type-tabs" style="display:flex;gap:6px;margin-bottom:8px;padding:4px;background:#fff;border:1px solid var(--border);border-radius:8px;">
             <button type="button" data-type=""         onclick="setPmType('')"         class="pm-type-tab active" style="flex:1;padding:7px 10px;border:none;border-radius:5px;font-size:12px;cursor:pointer;background:var(--primary);color:#fff;font-weight:700;transition:.15s;">全部 <span id="pm-type-count-all" style="opacity:.85;">(0)</span></button>
             <button type="button" data-type="regular"  onclick="setPmType('regular')"  class="pm-type-tab"        style="flex:1;padding:7px 10px;border:none;border-radius:5px;font-size:12px;cursor:pointer;background:transparent;color:var(--text-soft);font-weight:600;transition:.15s;">一般 <span id="pm-type-count-regular" style="opacity:.7;">(0)</span></button>
             <button type="button" data-type="preorder" onclick="setPmType('preorder')" class="pm-type-tab"        style="flex:1;padding:7px 10px;border:none;border-radius:5px;font-size:12px;cursor:pointer;background:transparent;color:#8B6F47;font-weight:600;transition:.15s;">🎀 預購 <span id="pm-type-count-preorder" style="opacity:.7;">(0)</span></button>
           </div>
-          <!-- 第一列：搜尋 + 廠商 + 排序 + 顯示件數 -->
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
-            <input type="text" id="pm-filter-search" placeholder="🔍 搜尋商品名稱 / 款號 / 條碼"
-              oninput="applyPmFilters()"
-              style="flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;">
-            <select id="pm-filter-vendor" onchange="applyPmFilters()"
-              style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;">
+          </div>
+          <div id="pm-filter-cats" style="display:flex;gap:6px;"></div>
+          <div class="pmx-adv">
+            <select id="pm-filter-vendor" onchange="applyPmFilters()">
               <option value="">🏭 全部廠商</option>
             </select>
-            <select id="pm-filter-sort" onchange="applyPmFilters()"
-              style="padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;">
+            <select id="pm-filter-sort" onchange="applyPmFilters()">
               <option value="default">📋 預設排序</option>
               <option value="name">🔤 名稱 A→Z</option>
               <option value="lowstock">📉 庫存少→多</option>
@@ -1233,20 +1390,18 @@
               <option value="pricelow">💰 價格低→高</option>
               <option value="pricehigh">💰 價格高→低</option>
             </select>
-            <span id="pm-filter-count" style="font-size:12px;color:var(--text-muted);white-space:nowrap;"></span>
             <button id="pm-filter-featured-btn" class="btn btn-outline btn-sm" onclick="togglePmFilterFeatured()" title="只顯示官網強推的商品" style="font-size:12px;white-space:nowrap;">🌟 強推 <span id="pm-filter-featured-count">(0)</span></button>
             <button id="pm-bulk-btn" class="btn btn-outline btn-sm" onclick="togglePmBulkMode()" title="批次勾選商品後統一設為強推或取消" style="font-size:12px;white-space:nowrap;">✅ 批次選取</button>
-            <button class="btn btn-outline btn-sm" onclick="clearPmFilters()" style="font-size:12px;">✕ 清除</button>
+            <button class="btn btn-outline btn-sm" onclick="clearPmFilters()" style="font-size:12px;">✕ 清除篩選</button>
+            <span class="sp"></span>
+            <span id="pm-filter-count" style="font-size:12px;color:var(--text-muted);white-space:nowrap;"></span>
           </div>
-          <!-- 第二列：分類 chips -->
-          <div id="pm-filter-cats" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
-          <!-- 第三列：標籤 chips（v2.9.11） -->
           <div id="pm-filter-tags" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
         </div>
         <div class="table-wrap">
           <table class="data-table" id="products-table">
             <thead><tr>
-              <th style="width:60px;">圖</th><th>商品名稱</th><th style="width:70px;text-align:center;">強推</th><th>款號</th><th>條碼</th><th>分類</th><th>廠商</th><th>顏色</th><th>尺寸</th><th>單價</th><th>庫存</th><th style="text-align:right;position:sticky;right:0;background:var(--surface2);z-index:2;min-width:120px;box-shadow:-4px 0 8px rgba(0,0,0,.04);">操作</th>
+              <th style="width:64px;">圖</th><th>商品</th><th>標籤</th><th>分類</th><th>單價</th><th>庫存</th><th>官網</th><th style="text-align:center;">強推</th><th style="text-align:right;">操作</th>
             </tr></thead>
             <tbody id="products-tbody"></tbody>
           </table>
@@ -3820,7 +3975,7 @@ function renderCatBar() {
   const consignInStock = (consignItems || []).filter(it => (parseInt(it.stock) || 0) > 0);
   const hasConsign = consignInStock.length > 0;
 
-  let html = cats.map(c => {
+  let html = cats.filter(c => c === '全部' || c === activeCat || countCat(c) > 0).map(c => {
     const count = countCat(c);
     return `<button class="cat-btn ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c} <span style="opacity:.7;font-size:11px;font-weight:400;">(${count})</span></button>`;
   }).join('');
@@ -3876,7 +4031,6 @@ function renderProducts() {
           <button class="show-customer-btn" onclick="event.stopPropagation();showProductImages('${p.id}')" title="給客人看大圖">👁</button>
         </div>
       ` : ''}
-      ${p.cat ? `<div class="p-cat">${p.cat}</div>` : ''}
       <div class="p-name">${p.name}${p.link ? ` <a href="${p.link}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-size:11px;" onclick="event.stopPropagation()" title="${p.link}">🔗</a>` : ''}</div>
       <div class="p-variants">${p.colors.length ? p.colors.slice(0,3).join('・')+(p.colors.length>3?'…':'') : '—'}${p.sizes.length ? ' · '+p.sizes.join('/') : ''}</div>
       <div class="p-bottom">
@@ -4204,6 +4358,22 @@ function renderCart() {
   renderProducts(); // 同步更新商品卡片上的「已加入」徽章
 }
 
+// 收銀頁：把折扣／優惠券／備註收成一行時，右邊顯示目前有設定什麼
+function posxSync() {
+  const box = document.getElementById('posx-promo');
+  if (!box) return;
+  const type = document.getElementById('disc-type').value, val = document.getElementById('disc-val').value;
+  const parts = [];
+  if (type === 'pct' && val) parts.push(val + ' 折');
+  if (type === 'fixed' && val) parts.push('折 $' + val);
+  if (appliedCoupon) parts.push(appliedCoupon.code);
+  if (document.getElementById('order-note').value.trim()) parts.push('有備註');
+  document.getElementById('posx-promo-sum').textContent = parts.join('・');
+  if (!cart.length && !parts.length) box.open = false;
+  const rows = ['bundle-row', 'discount-row', 'coupon-row', 'member-disc-row'];
+  document.querySelector('.cart-totals').classList.toggle('posx-solo', rows.every(id => document.getElementById(id).style.display === 'none'));
+}
+
 function calcTotals() {
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
   // ★ v2.9.20 偵測購物車可套用的組合價
@@ -4268,6 +4438,7 @@ function calcTotals() {
   const miniBtn = document.getElementById('mini-checkout-btn');
   if (miniBtn) miniBtn.disabled = cart.length === 0;
   calcChange();
+  posxSync();
 }
 
 function calcChange() {
@@ -4480,11 +4651,11 @@ function doCheckout() {
   const discType = document.getElementById('disc-type').value;
   const discVal = parseFloat(document.getElementById('disc-val').value) || 0;
   let manualDisc = 0;
-  if (discType === 'pct' && discVal > 0) manualDisc = Math.round(subtotal * discVal / 100);
+  if (discType === 'pct' && discVal > 0 && discVal < 10) manualDisc = Math.round(subtotal * (10 - discVal) / 10); // 打幾折，跟 calcTotals 一致
   if (discType === 'fixed' && discVal > 0) manualDisc = Math.min(discVal, subtotal);
   let couponDisc = 0;
   if (appliedCoupon) {
-    if (appliedCoupon.type === 'pct') couponDisc = Math.round(subtotal * appliedCoupon.value / 100);
+    if (appliedCoupon.type === 'pct') { const v = parseFloat(appliedCoupon.value); if (v > 0 && v < 10) couponDisc = Math.round(subtotal * (10 - v) / 10); } // 跟 calcTotals 一致
     if (appliedCoupon.type === 'fixed') couponDisc = Math.min(appliedCoupon.value, subtotal);
   }
   let memberDisc = 0;
@@ -4573,6 +4744,8 @@ function doCheckout() {
 
   showReceipt(tx, total);
   clearCart();
+  setMember(null); // 結帳完清掉會員、付款方式回到現金，避免記到下一位客人
+  setPayMethod('cash', document.querySelector('.pay-btn'));
   renderProducts();
   renderCatBar(); // 更新分類列件數（因為剛賣出可能讓某分類沒貨了）
 }
@@ -4784,6 +4957,33 @@ function removeTagFromProduct(pid, tagName) {
   else if (typeof syncUpload === 'function') syncUpload();
 }
 
+// 商品列的標籤：平常只顯示已選的，點「＋標籤」才展開全部
+let pmxTagOpenId = '';
+function pmxToggleTags(id) { pmxTagOpenId = pmxTagOpenId === id ? '' : id; renderProductsTable(); }
+function pmxTags(p) {
+  if (pmxTagOpenId === p.id) return renderInlineTagChips(p) + `<button class="pmx-tagbtn" onclick="pmxToggleTags('${p.id}')">完成</button>`;
+  const known = (typeof PM_TAGS !== 'undefined' ? PM_TAGS : []);
+  const chips = (Array.isArray(p.tags) ? p.tags : []).map(t => {
+    const k = known.find(x => x.name === t);
+    return `<span style="padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff;background:${k ? k.color : '#8B6F47'};">${escapeHtml(t)}</span>`;
+  }).join('');
+  return chips + `<button class="pmx-tagbtn" onclick="pmxToggleTags('${p.id}')">＋標籤</button>`;
+}
+// 有選分類／廠商／標籤時搜尋，提醒其他地方還有幾件符合
+function pmxSearchHint(shown) {
+  const s = (pmFilters.search || '').trim().toLowerCase();
+  if (!s) return '';
+  const all = products.filter(p => [p.name, p.sku, p.barcode].some(v => String(v || '').toLowerCase().includes(s))).length;
+  if (all <= shown) return '';
+  return `<tr><td colspan="9" class="pmx-hint">目前的篩選以外，還有 ${all - shown} 件符合<button onclick="pmxSearchAll()">搜尋全部商品</button></td></tr>`;
+}
+function pmxSearchAll() {
+  const s = document.getElementById('pm-filter-search').value;
+  clearPmFilters();
+  document.getElementById('pm-filter-search').value = s;
+  applyPmFilters();
+}
+
 function renderProductsTable() {
   const tbody = document.getElementById('products-tbody');
   // 🔍 套用篩選條件
@@ -4797,37 +4997,21 @@ function renderProductsTable() {
     const mainImg = (p.images && p.images.length) ? p.images[0] : (p.image || '');
     const imgCount = (p.images && p.images.length) || (p.image ? 1 : 0);
     return `
-    <tr${dimmed ? ' style="opacity:.6;background:#fafafa;"' : ''}>
-      <td style="padding:6px;">
+    <tr class="pmx-tr"${dimmed ? ' style="opacity:.6;background:#fafafa;"' : ''}>
+      <td class="c-img" style="padding:6px;">
         ${mainImg ? `<div style="position:relative;width:42px;height:42px;border-radius:6px;background:url('${mainImg.replace(/'/g, "\\'")}') center/cover;border:1px solid var(--border);cursor:pointer;" onclick="showImagePreview('${mainImg.replace(/'/g, "\\'")}', '${(p.name||'').replace(/'/g, "\\'")}')">${imgCount > 1 ? `<div style="position:absolute;bottom:-2px;right:-2px;background:var(--gold);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;border:1px solid #fff;">${imgCount}</div>` : ''}</div>` : `<div style="width:42px;height:42px;border-radius:6px;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--border);font-size:18px;">🖼</div>`}
       </td>
-      <td>
-        <strong onclick="openProductModal('${p.id}')" title="點擊編輯" style="color:var(--primary);cursor:pointer;text-decoration:underline;text-decoration-color:transparent;transition:.15s;" onmouseover="this.style.textDecorationColor='var(--gold)'" onmouseout="this.style.textDecorationColor='transparent'">${p.name}</strong>
-        ${(productViewCounts[p.id] > 0) ? `<span title="官網觀看次數" style="display:inline-block;margin-left:6px;padding:2px 8px;font-size:10px;border-radius:9px;font-weight:700;vertical-align:middle;background:rgba(90,120,140,.12);color:#5A788C;border:1px solid rgba(90,120,140,.25);">👁 ${productViewCounts[p.id]}</span>` : ''}
-        ${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" style="margin-left:6px;text-decoration:none;color:var(--gold);font-size:13px;" title="${p.link}" onclick="event.stopPropagation()">🔗</a>` : ''}
-        <button
-          onclick="event.stopPropagation();toggleProductOnlineShop('${p.id}')"
-          title="點擊切換官網上架狀態"
-          style="display:inline-block;margin-left:6px;padding:2px 8px;font-size:10px;border-radius:9px;font-weight:700;vertical-align:middle;letter-spacing:.3px;cursor:pointer;transition:all .15s;border:${p.onlineShop ? '1px solid var(--gold)' : '1px dashed var(--border)'};background:${p.onlineShop ? 'var(--gold)' : 'transparent'};color:${p.onlineShop ? '#fff' : 'var(--text-muted)'};box-shadow:${p.onlineShop ? '0 1px 3px rgba(201,168,76,.3)' : 'none'};"
-        >${p.onlineShop ? '🛒 已上架' : '☐ 未上架'}</button>
-        ${p.note ? '<br><span style="font-size:11px;color:var(--text-muted);">'+p.note+'</span>' : ''}
-        <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">${renderInlineTagChips(p)}</div>
+      <td class="c-name">
+        <strong class="pmx-name" onclick="openProductModal('${p.id}')" title="點擊編輯">${escapeHtml(p.name || '')}</strong>
+        ${p.link ? `<a href="${escapeAttr(p.link)}" target="_blank" rel="noopener" style="margin-left:6px;text-decoration:none;font-size:13px;" onclick="event.stopPropagation()">🔗</a>` : ''}
+        <div class="pmx-sub">${escapeHtml((p.colors || []).join('、') || '—')}　${escapeHtml((p.sizes || []).join('/') || '—')}</div>
+        <div class="pmx-sub">${escapeHtml([p.vendor, p.sku ? '款號 ' + p.sku : '', p.barcode ? '條碼 ' + p.barcode : '', productViewCounts[p.id] > 0 ? '👁 ' + productViewCounts[p.id] : ''].filter(Boolean).join(' · '))}</div>
+        ${p.note ? `<div class="pmx-sub">📝 ${escapeHtml(p.note)}</div>` : ''}
       </td>
-      <td style="text-align:center;">
-        <button
-          onclick="event.stopPropagation();toggleProductFeatured('${p.id}')"
-          title="${p.featured ? '正在強推 — 點擊取消' : '點擊設為官網強推（置頂）'}"
-          style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;cursor:pointer;transition:all .15s;border:${p.featured ? '1px solid #D49768' : '1px dashed var(--border)'};background:${p.featured ? '#D49768' : 'transparent'};color:${p.featured ? '#fff' : 'var(--text-muted)'};box-shadow:${p.featured ? '0 2px 6px rgba(212,151,104,.4)' : 'none'};font-size:16px;line-height:1;padding:0;"
-        >${p.featured ? '🌟' : '☆'}</button>
-      </td>
-      <td><span style="font-family:monospace;font-size:12px;color:var(--primary);font-weight:600;">${p.sku || '—'}</span></td>
-      <td><span style="font-family:monospace;font-size:12px;color:var(--text-muted);">${p.barcode || '—'}</span></td>
-      <td>${renderInlineCatSelect(p)}</td>
-      <td>${p.vendor || '—'}</td>
-      <td>${p.colors.join('、') || '—'}</td>
-      <td>${p.sizes.join('/') || '—'}</td>
-      <td style="font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;">${fmt(p.price)}</td>
-      <td>
+      <td class="c-tags"><div class="pmx-tags">${pmxTags(p)}</div></td>
+      <td class="c-cat">${renderInlineCatSelect(p)}</td>
+      <td class="c-price" style="font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;">${fmt(p.price)}</td>
+      <td class="c-stock">
         ${p.preorder === true
           ? '<span class="badge" style="background:linear-gradient(135deg,#8B6F47,#A68968);color:#fff;">🎀 預購</span>'
           : (Array.isArray(p.preorderColors) && p.preorderColors.length > 0
@@ -4836,13 +5020,21 @@ function renderProductsTable() {
               ? `<span class="badge" style="background:linear-gradient(135deg,#8B6F47,#A68968);color:#fff;" title="預購規格：${escapeHtml(p.preorderVariants.join('、'))}">🎀 ${p.preorderVariants.length} 規格預購${stock > 0 ? ` · 剩 ${stock}` : ''}</span>`
               : `<span class="badge ${stock===0?'badge-red':stock<=5?'badge-orange':'badge-green'}">${stock===0?'售完':stock<=5?'剩 '+stock:stock}</span>`))}
       </td>
-      <td style="text-align:right;white-space:nowrap;position:sticky;right:0;background:${dimmed ? '#fafafa' : '#fff'};box-shadow:-4px 0 8px rgba(0,0,0,.04);">
-        <div style="display:inline-flex;gap:4px;align-items:center;">
+      <td class="c-shop"><button class="pmx-shop${p.onlineShop ? ' on' : ''}" onclick="event.stopPropagation();toggleProductOnlineShop('${p.id}')" title="點擊切換官網上架狀態">${p.onlineShop ? '已上架' : '未上架'}</button></td>
+      <td class="c-star" style="text-align:center;">
+        <button
+          onclick="event.stopPropagation();toggleProductFeatured('${p.id}')"
+          title="${p.featured ? '正在強推 — 點擊取消' : '點擊設為官網強推（置頂）'}"
+          style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;cursor:pointer;transition:all .15s;border:${p.featured ? '1px solid #D49768' : '1px dashed var(--border)'};background:${p.featured ? '#D49768' : 'transparent'};color:${p.featured ? '#fff' : 'var(--text-muted)'};box-shadow:${p.featured ? '0 2px 6px rgba(212,151,104,.4)' : 'none'};font-size:16px;line-height:1;padding:0;"
+        >${p.featured ? '🌟' : '☆'}</button>
+      </td>
+      <td class="c-ops" style="text-align:right;white-space:nowrap;">
+        <div class="pmx-ops">
           ${pmBulkMode ? `<input type="checkbox" class="pm-bulk-check" data-id="${p.id}" ${pmBulkSelected.has(p.id) ? 'checked' : ''} onchange="togglePmBulkPick('${p.id}')" style="width:20px;height:20px;cursor:pointer;accent-color:#c9a84c;margin-right:2px;vertical-align:middle;">` : ''}
+          <button class="pmx-edit" onclick="openProductModal('${p.id}')">編輯</button>
           ${p.preorder === true
             ? `<button onclick="convertPreorderToRegular('${p.id}')" title="貨到了，轉為一般商品並輸入庫存" style="width:32px;height:32px;padding:0;background:#8B6F47;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;">📦</button>`
             : `<button onclick="convertRegularToPreorder('${p.id}')" title="轉為預購商品（可接受預購不看庫存）" style="width:32px;height:32px;padding:0;background:#fff;color:#8B6F47;border:1px solid #8B6F47;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;">🎀</button>`}
-          <button onclick="openProductModal('${p.id}')" title="編輯商品" style="width:32px;height:32px;padding:0;background:var(--primary);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:14px;line-height:1;">✏️</button>
           <button onclick="deleteProduct('${p.id}')" title="刪除商品" style="width:32px;height:32px;padding:0;background:#fff;color:var(--danger);border:1px solid var(--danger);border-radius:6px;cursor:pointer;font-size:14px;line-height:1;">🗑️</button>
         </div>
       </td>
@@ -4850,18 +5042,19 @@ function renderProductsTable() {
   `;
   };
   const activeHtml = activeList.map(p => renderRow(p, false)).join('');
-  const inactiveHtml = pmShowSoldOut ? inactiveList.map(p => renderRow(p, true)).join('') : '';
+  const soldOpen = pmShowSoldOut || !!(pmFilters.search || '').trim();
+  const inactiveHtml = soldOpen ? inactiveList.map(p => renderRow(p, true)).join('') : '';
   const dividerRow = inactiveList.length > 0 ? `
     <tr onclick="pmToggleSoldOut()" style="cursor:pointer;">
-      <td colspan="11" style="padding:14px 16px;text-align:center;background:linear-gradient(180deg,#faf7f2 0%,#f2ede3 100%);border-top:2px dashed var(--border);border-bottom:${pmShowSoldOut ? '2px dashed var(--border)' : 'none'};font-weight:700;color:var(--text-soft);letter-spacing:.5px;font-size:13px;">
-        ${pmShowSoldOut ? '⬆️ 收起' : '⬇️ 展開'} 售完・下架商品 (${inactiveList.length})
-        ${pmShowSoldOut ? '' : '<span style="color:var(--text-muted);font-weight:500;margin-left:6px;">— 點此展開</span>'}
+      <td colspan="9" style="padding:14px 16px;text-align:center;background:linear-gradient(180deg,#faf7f2 0%,#f2ede3 100%);border-top:2px dashed var(--border);border-bottom:${pmShowSoldOut ? '2px dashed var(--border)' : 'none'};font-weight:700;color:var(--text-soft);letter-spacing:.5px;font-size:13px;">
+        ${(pmFilters.search || '').trim() ? '以下是' : pmShowSoldOut ? '⬆️ 收起' : '⬇️ 展開'} 售完・下架商品 (${inactiveList.length})
+        ${soldOpen ? '' : '<span style="color:var(--text-muted);font-weight:500;margin-left:6px;">— 點此展開</span>'}
       </td>
     </tr>
   ` : '';
-  tbody.innerHTML = (activeList.length + inactiveList.length === 0)
-    ? '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--text-muted);">尚無商品</td></tr>'
-    : activeHtml + dividerRow + inactiveHtml;
+  tbody.innerHTML = pmxSearchHint(list.length) + ((activeList.length + inactiveList.length === 0)
+    ? '<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted);">'+((pmFilters.search || '').trim() ? '找不到符合的商品，試試短一點的關鍵字' : '尚無商品')+'</td></tr>'
+    : activeHtml + dividerRow + inactiveHtml);
   // 順便更新篩選 UI（分類件數、廠商選項、強推按鈕總數）
   if (typeof renderPmFilterCatChips === 'function') renderPmFilterCatChips();
   if (typeof renderPmFilterTagChips === 'function') renderPmFilterTagChips();
