@@ -4175,7 +4175,7 @@ function renderHoldBar() {
       const qty = o.cart.reduce((s,i)=>s+i.qty, 0);
       const name = o.member ? o.member.name : o.label;
       return `<span class="hold-chip" onclick="restoreHeldOrder('${o.id}')">
-        <span class="hold-chip-name">${name}</span>
+        <span class="hold-chip-name">${escapeHtml(name)}</span>
         <span class="hold-chip-count">${qty}件</span>
         <button class="hold-x" onclick="deleteHeldOrder('${o.id}', event)">×</button>
       </span>`;
@@ -4395,10 +4395,10 @@ function onMemberSearchInput() {
       onmousedown="setMember(members.find(x=>x.id==='${m.id}'))"
       onmouseenter="this.style.background='var(--surface2)'"
       onmouseleave="this.style.background=''">
-      <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;flex-shrink:0;">${m.name[0]}</div>
+      <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700;flex-shrink:0;">${escapeHtml(String(m.name || '')[0])}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-weight:600;">${m.name} <span class="mc-tier ${tc}" style="font-size:10px;">${tier}</span></div>
-        <div style="font-size:11px;color:var(--text-muted);">${formatPhoneDisplay(m.phone)}　${m.points}pt</div>
+        <div style="font-weight:600;">${escapeHtml(m.name)} <span class="mc-tier ${tc}" style="font-size:10px;">${tier}</span></div>
+        <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(formatPhoneDisplay(m.phone))}　${escapeHtml(m.points)}pt</div>
       </div>
     </div>`;
   }).join('');
@@ -4579,7 +4579,7 @@ function doCheckout() {
 
 function showReceipt(tx, total) {
   const itemRows = tx.items.map(i => `
-    <div class="ri-row"><span>${i.name}</span><span></span></div>
+    <div class="ri-row"><span>${escapeHtml(i.name)}</span><span></span></div>
     <div class="ri-row indent"><span>× ${i.qty} @ ${fmt(i.price)}</span><span>${fmt(i.price * i.qty)}</span></div>
   `).join('');
 
@@ -4605,9 +4605,9 @@ function showReceipt(tx, total) {
       <div class="ri-row"><span>　收款</span><span>${fmt(tx.cashReceived)}</span></div>
       <div class="ri-row" style="font-size:14px;font-weight:800;color:#000;"><span>　找零</span><span>${fmt(tx.change || 0)}</span></div>
     ` : ''}
-    ${tx.memberId ? `<div class="ri-row"><span>會員</span><span>${tx.memberName}</span></div>` : ''}
+    ${tx.memberId ? `<div class="ri-row"><span>會員</span><span>${escapeHtml(tx.memberName)}</span></div>` : ''}
     ${tx.pointsEarned > 0 ? `<div class="ri-row"><span>本次獲得積分</span><span>+${tx.pointsEarned} pt</span></div>` : ''}
-    ${tx.note ? `<div class="ri-row" style="margin-top:6px;"><span>備註：${tx.note}</span><span></span></div>` : ''}
+    ${tx.note ? `<div class="ri-row" style="margin-top:6px;"><span>備註：${escapeHtml(tx.note)}</span><span></span></div>` : ''}
     <div class="receipt-footer">
       <p>感謝您的光臨 ♡</p>
       <p>歡迎再次蒞臨選購</p>
@@ -8137,9 +8137,14 @@ document.addEventListener('keydown', e => {
 let appSettings = load('pos_settings', {
   cloudinaryCloud: '',
   cloudinaryPreset: '',
-  syncUrl: 'https://script.google.com/macros/s/AKfycbzmoUAGv6uzNgVBs6biNRkEY0EeLkujXzVogUQw3M2LnppybOTotWpDc9Fk8BeKFWlC/exec',
+  syncUrl: 'https://script.google.com/macros/s/AKfycby2a-xk5R4lNiC2FFQCt0v4XiahrjtmPms845R1EjjB35UPlnO3uRsPWFO0XjsJk8vd/exec',
   syncEnabled: false
 });
+// 舊的雲端網址已停用（2026-12-10）：之前存過舊網址的裝置自動換成新的
+if (/\/s\/AKfycbzmoUAGv6uz/.test(appSettings.syncUrl || '')) {
+  appSettings.syncUrl = 'https://script.google.com/macros/s/AKfycby2a-xk5R4lNiC2FFQCt0v4XiahrjtmPms845R1EjjB35UPlnO3uRsPWFO0XjsJk8vd/exec';
+  save('pos_settings', appSettings);
+}
 
 function openSettingsModal() {
   document.getElementById('set-cloudinary-name').value = appSettings.cloudinaryCloud || '';
@@ -9117,12 +9122,12 @@ function renderMemberCards() {
         </div>
       ` : ''}
       <div class="mc-top">
-        <div class="mc-avatar">${m.name[0]}</div>
+        <div class="mc-avatar">${escapeHtml(String(m.name || '')[0])}</div>
         <div class="mc-info">
-          <div class="mc-name">${m.name}<span class="mc-tier ${tc}">${tier}</span></div>
-          <div class="mc-phone">📱 ${formatPhoneDisplay(m.phone)}</div>
-          ${m.barcode ? `<div class="mc-phone" style="font-family:monospace;">🏷 ${m.barcode}</div>` : ''}
-          ${m.birthday ? `<div class="mc-phone">🎂 ${m.birthday}</div>` : ''}
+          <div class="mc-name">${escapeHtml(m.name)}<span class="mc-tier ${tc}">${tier}</span></div>
+          <div class="mc-phone">📱 ${escapeHtml(formatPhoneDisplay(m.phone))}</div>
+          ${m.barcode ? `<div class="mc-phone" style="font-family:monospace;">🏷 ${escapeHtml(m.barcode)}</div>` : ''}
+          ${m.birthday ? `<div class="mc-phone">🎂 ${escapeHtml(m.birthday)}</div>` : ''}
         </div>
       </div>
       <div class="mc-stats">
@@ -11060,7 +11065,7 @@ function renderReport() {
   const maxP = topPs[0]?.[1] || 1;
   document.getElementById('top-products-bar').innerHTML = topPs.map(([name, amt]) => `
     <div class="bar-row">
-      <div class="bar-label" style="font-size:11px;">${name.length>8?name.slice(0,8)+'…':name}</div>
+      <div class="bar-label" style="font-size:11px;">${escapeHtml(name.length>8?name.slice(0,8)+'…':name)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${amt/maxP*100}%"><span class="bar-val">${fmt(amt)}</span></div></div>
     </div>
   `).join('') || '<div style="color:var(--text-muted);font-size:13px;">尚無銷售資料</div>';
@@ -11077,8 +11082,8 @@ function renderReport() {
     return `
     <tr>
       <td style="font-family:monospace;font-size:12px;color:var(--text-muted);">${t.date}</td>
-      <td>${t.memberName === '非會員' ? '<span style="color:var(--text-muted);">非會員</span>' : '<strong>'+t.memberName+'</strong>'}</td>
-      <td style="max-width:240px;">${t.items.map(i=>i.name+' ×'+i.qty).join('、')}</td>
+      <td>${t.memberName === '非會員' ? '<span style="color:var(--text-muted);">非會員</span>' : '<strong>'+escapeHtml(t.memberName)+'</strong>'}</td>
+      <td style="max-width:240px;">${t.items.map(i=>escapeHtml(i.name+' ×'+i.qty)).join('、')}</td>
       <td><span class="badge" style="background:${t.isSelfUse?'#faf3eb':'#eef1f5'};color:${t.isSelfUse?'#8B6F47':'var(--primary)'};${t.isSelfUse?'border:1px solid #c9a84c;':''}">${payMethodLabel(t.payMethod)}</span></td>
       <td style="font-weight:800;color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;">${fmt(t.total)}</td>
       <td style="text-align:right;font-variant-numeric:tabular-nums;">
@@ -11243,7 +11248,7 @@ function renderTxEditItems() {
   const html = editingTxItems.map((i, idx) => `
     <div style="display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--border);">
       <div style="flex:1;min-width:0;">
-        <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${i.name}</div>
+        <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(i.name)}</div>
         <div style="display:flex;gap:6px;margin-top:4px;align-items:center;">
           <span style="font-size:10px;color:var(--text-muted);">單價</span>
           <input type="number" value="${i.price}" min="0"
@@ -11439,6 +11444,37 @@ if (appSettings.syncEnabled && appSettings.syncUrl) {
 // ============================================================
 // ★ M5 線上訂單管理
 // ============================================================
+// 🛡 官網訂單是外人填的，不能相信：一進 POS 就先過濾，避免有人把程式碼藏在姓名、備註或金額裡
+//   - 金額／數量一律轉成數字（不是數字就當 0）
+//   - 文字裡會被當成程式碼的符號換成全形，看起來一樣但不會被執行
+const OO_NUM_KEYS = ['price', 'qty', 'subtotal', 'total', 'shippingFee', 'itemCount', 'diff', 'discount'];
+function cleanOrderText(s) {
+  const map = { '<': '＜', '>': '＞', '"': '＂', "'": '’', '`': '｀', '\\': '＼' };
+  return String(s).replace(/[<>"'`\\]/g, c => map[c]);
+}
+function cleanOrderValue(key, v) {
+  if (OO_NUM_KEYS.includes(key)) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+  if (v === null || v === undefined || typeof v === 'boolean' || typeof v === 'number') return v;
+  if (key === 'image') return /^https?:\/\/[^\s<>"'`\\]+$/i.test(String(v)) ? String(v) : '';
+  if (Array.isArray(v)) return v.map(x => cleanOrderValue('', x));
+  if (typeof v === 'object') {
+    const out = {};
+    Object.keys(v).forEach(k => { if (k !== '__proto__') out[cleanOrderText(k)] = cleanOrderValue(k, v[k]); });
+    return out;
+  }
+  return cleanOrderText(v);
+}
+function sanitizeOnlineOrder(raw) {
+  const o = cleanOrderValue('', (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {});
+  // 這幾個欄位後面的程式都當文字用，先確定是文字
+  ['orderNo', 'createdAt', 'createdAtLocal', 'status', 'name', 'birthday', 'lineId', 'note', 'address', 'shippingLabel', 'cvsBrand', 'cvsStoreName'].forEach(k => {
+    if (o[k] !== undefined && o[k] !== null) o[k] = typeof o[k] === 'object' ? '' : String(o[k]);
+  });
+  if (o.phone && typeof o.phone === 'object') o.phone = '';
+  o.items = (Array.isArray(o.items) ? o.items : []).filter(i => i && typeof i === 'object' && !Array.isArray(i));
+  return o;
+}
+
 let onlineOrders = [];
 let ooCurrentFilter = 'all';
 let ooTypeFilter = ''; // '' = 全部；'regular' = 一般；'preorder' = 預購
@@ -11511,6 +11547,7 @@ async function loadOnlineOrders(manual) {
       if (typeof o.items === 'string') {
         try { o.items = JSON.parse(o.items); } catch (e) { o.items = []; }
       }
+      o = sanitizeOnlineOrder(o); // 🛡 先過濾再使用
       mergeOrderCancelState(o); // ★ 合併本地的單品項取消狀態
       return o;
     });
@@ -11595,6 +11632,7 @@ function startOoPolling() {
           if (typeof o.items === 'string') {
             try { o.items = JSON.parse(o.items); } catch (e) { o.items = []; }
           }
+          o = sanitizeOnlineOrder(o); // 🛡 先過濾再使用
           mergeOrderCancelState(o); // ★ 合併本地的單品項取消狀態
           return o;
         });
@@ -11887,8 +11925,8 @@ function openMergePreviewModal(preview) {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div>
             <span style="background:var(--gold);color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-right:8px;">★ 主帳號</span>
-            <strong style="font-size:15px;">${g.primary.name || '(無名)'}</strong>
-            ${g.primary.birthday ? `<span style="color:var(--text-muted);font-size:12px;margin-left:6px;">🎂 ${g.primary.birthday}</span>` : ''}
+            <strong style="font-size:15px;">${escapeHtml(g.primary.name || '(無名)')}</strong>
+            ${g.primary.birthday ? `<span style="color:var(--text-muted);font-size:12px;margin-left:6px;">🎂 ${escapeHtml(g.primary.birthday)}</span>` : ''}
           </div>
           <div style="font-size:12px;color:var(--text-muted);">
             消費 ${fmt(primaryFirstSpent)} · 積分 ${primaryFirstPoints.toLocaleString()}
@@ -11901,8 +11939,8 @@ function openMergePreviewModal(preview) {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
               <span style="background:#ddd;color:#666;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;margin-right:8px;">分身</span>
-              <span style="text-decoration:line-through;color:var(--text-muted);">${o.name || '(無名)'}</span>
-              ${o.birthday ? `<span style="color:var(--text-muted);font-size:12px;margin-left:6px;">🎂 ${o.birthday}</span>` : ''}
+              <span style="text-decoration:line-through;color:var(--text-muted);">${escapeHtml(o.name || '(無名)')}</span>
+              ${o.birthday ? `<span style="color:var(--text-muted);font-size:12px;margin-left:6px;">🎂 ${escapeHtml(o.birthday)}</span>` : ''}
             </div>
             <div style="font-size:12px;color:var(--text-muted);">
               消費 ${fmt(o.totalSpent||0)} · 積分 ${(o.points||0).toLocaleString()}
@@ -12282,7 +12320,7 @@ let _payMethodResolver = null;
 function pickPaymentMethod(order) {
   const info = document.getElementById('pm-order-info');
   if (info) {
-    info.innerHTML = `訂單 <strong>${order.orderNo}</strong> · ${order.name || ''}<br>應收 <strong style="color:var(--gold);font-size:16px;">$${(order.total || 0).toLocaleString()}</strong>`;
+    info.innerHTML = `訂單 <strong>${escapeHtmlOO(order.orderNo)}</strong> · ${escapeHtmlOO(order.name || '')}<br>應收 <strong style="color:var(--gold);font-size:16px;">$${(order.total || 0).toLocaleString()}</strong>`;
   }
   document.getElementById('pay-method-modal').classList.add('open');
   return new Promise(resolve => { _payMethodResolver = resolve; });
