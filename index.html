@@ -1220,6 +1220,14 @@
   @media (prefers-reduced-motion: reduce) { .xmas .xmas-lights::after { animation: none; } .xmas .sidebar > canvas { display: none; } }
   /* 選單裡先收起來的頁面（設定可打開） */
   .sidebar-nav button.nav-optional { display: none; }
+  /* 廠商統計：現貨總成本 */
+  .stock-cost { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 28px; padding: 14px 18px; margin-bottom: 14px; border-radius: 10px; background: var(--surface2); }
+  .stock-cost .sc-k { font-size: 13px; color: var(--text-soft, var(--text)); }
+  .stock-cost .sc-big { font-size: 26px; font-weight: 900; color: var(--primary); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stock-cost .sc-mid { font-size: 17px; font-weight: 800; color: var(--primary); font-variant-numeric: tabular-nums; }
+  .stock-cost details { flex-basis: 100%; font-size: 13px; color: var(--danger); }
+  .stock-cost summary { cursor: pointer; font-weight: 600; }
+  .stock-cost details div { margin-top: 6px; color: var(--text); line-height: 1.7; max-height: 160px; overflow-y: auto; }
 </style>
 <!-- 🏷 條碼產生器（JsBarcode）for 標籤列印 v2.9.50 -->
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
@@ -11357,10 +11365,10 @@ function renderVendorStats() {
     prodName[p.id] = p.name;
   });
 
-  // 彙整：每家廠商的進貨/銷售/毛利
+  // 彙整：每家廠商的現貨成本/銷售/毛利
   const vendorMap = {};
   function getV(v) {
-    if (!vendorMap[v]) vendorMap[v] = { purchaseQty: 0, purchaseAmt: 0, soldQty: 0, soldAmt: 0, profit: 0, topProducts: {} };
+    if (!vendorMap[v]) vendorMap[v] = { stockQty: 0, stockCost: 0, noCost: 0, soldQty: 0, soldAmt: 0, profit: 0, topProducts: {} };
     return vendorMap[v];
   }
 
@@ -11377,14 +11385,6 @@ function renderVendorStats() {
     });
   });
 
-  // 進貨件數 ≈ 現有庫存 + 已售件數
-  products.forEach(p => {
-    const v = getV(p.vendor || '未指定廠商');
-    const purchasedQty = getProductStock(p) + (soldByProduct[p.id] || 0);
-    v.purchaseQty += purchasedQty;
-    v.purchaseAmt += purchasedQty * (p.cost || 0);
-  });
-
   // 銷售統計
   Object.keys(soldByProduct).forEach(pid => {
     const v = getV(prodVendor[pid] || '未指定廠商');
@@ -11395,15 +11395,38 @@ function renderVendorStats() {
     v.topProducts[name] = (v.topProducts[name]||0) + soldAmtByProduct[pid];
   });
 
-  // 排序：依銷售金額（無銷售則依進貨金額）
+  // 現貨總成本 = 現有庫存 × 成本（不含預購；寄賣不是自己的貨，也不算）
+  const stockSum = { qty: 0, cost: 0, retail: 0, noCost: [] };
+  products.forEach(p => {
+    const v = getV(p.vendor || '未指定廠商');
+    if (p.preorder === true) return;
+    const qty = Math.max(0, parseInt(getProductStock(p)) || 0);
+    if (!qty) return;
+    const cost = parseFloat(p.cost) || 0;
+    v.stockQty += qty;
+    v.stockCost += qty * cost;
+    stockSum.qty += qty;
+    stockSum.cost += qty * cost;
+    stockSum.retail += qty * (parseFloat(p.price) || 0);
+    if (cost <= 0) { v.noCost++; stockSum.noCost.push(p.name); }
+  });
+
+  // 排序：依銷售金額（無銷售則依現貨成本）
   const sorted = Object.entries(vendorMap).sort((a,b) => {
     if (b[1].soldAmt !== a[1].soldAmt) return b[1].soldAmt - a[1].soldAmt;
-    return b[1].purchaseAmt - a[1].purchaseAmt;
+    return b[1].stockCost - a[1].stockCost;
   });
 
   if (!sorted.length) { el.innerHTML = '<div class="v-empty">尚無廠商資料</div>'; return; }
 
-  el.innerHTML = '<div class="vendor-grid">' + sorted.map(([vname, v]) => {
+  const stockHtml = `
+    <div class="stock-cost">
+      <div><div class="sc-k">📦 目前現貨總成本</div><div class="sc-big">${fmt(stockSum.cost)}</div></div>
+      <div><div class="sc-k">現貨件數</div><div class="sc-mid">${stockSum.qty} 件</div></div>
+      <div><div class="sc-k">照定價全賣完</div><div class="sc-mid">${fmt(stockSum.retail)}</div></div>
+      ${stockSum.noCost.length ? `<details><summary>有 ${stockSum.noCost.length} 款現貨沒填成本，沒有算進去（點開看是哪些）</summary><div>${stockSum.noCost.map(n => escapeHtml(String(n || '（沒有名稱）'))).join('、')}</div></details>` : ''}
+    </div>`;
+  el.innerHTML = stockHtml + '<div class="vendor-grid">' + sorted.map(([vname, v]) => {
     const margin = v.soldAmt > 0 ? Math.round(v.profit / v.soldAmt * 100) : 0;
     const topThree = Object.entries(v.topProducts).sort((a,b)=>b[1]-a[1]).slice(0,3);
     const productCount = products.filter(p => (p.vendor||'未指定廠商') === vname && p.preorder !== true).length;
@@ -11415,9 +11438,9 @@ function renderVendorStats() {
         </div>
         <div class="v-stats">
           <div class="v-stat purchase">
-            <div class="v-stat-label">進貨金額</div>
-            <div class="v-stat-val">${fmt(v.purchaseAmt)}</div>
-            <div class="v-stat-label" style="margin-top:2px;">${v.purchaseQty} 件</div>
+            <div class="v-stat-label">📦 現貨成本</div>
+            <div class="v-stat-val">${fmt(v.stockCost)}</div>
+            <div class="v-stat-label" style="margin-top:2px;">${v.stockQty} 件現貨${v.noCost ? `<br><span style="color:var(--danger);">${v.noCost} 款沒填成本</span>` : ''}</div>
           </div>
           <div class="v-stat sales">
             <div class="v-stat-label">銷售金額</div>
