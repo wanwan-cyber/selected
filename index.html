@@ -2490,6 +2490,19 @@
         </div>
         <div id="dressup-save-status" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
       </div>
+
+      <!-- ☀️ 春夏商品一鍵上架／收起（官網） -->
+      <div class="variant-section">
+        <h4>☀️ 春夏商品（官網）</h4>
+        <div style="font-size:11px;color:var(--text-muted);line-height:1.7;margin-bottom:10px;">
+          換季用：一鍵讓官網顯示或收起春夏衣服。上架時只會出現<b>有庫存</b>的春夏商品；POS 裡的商品資料不會改動。
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary btn-sm" id="summer-on-btn" onclick="setSummerOnShop(true)">☀️ 一鍵上架春夏</button>
+          <button class="btn btn-outline btn-sm" id="summer-off-btn" onclick="setSummerOnShop(false)">❄️ 收起春夏</button>
+        </div>
+        <div id="summer-status" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
+      </div>
     </div>
     <div class="modal-foot">
       <button class="btn btn-outline" onclick="closeModal('settings-modal')">取消</button>
@@ -8518,6 +8531,7 @@ function openSettingsModal() {
   updateSyncStatusInfo();
   // ★ v2.9.47 載入搭配劇場狀態
   loadDressupEnabledToUI();
+  loadSummerFlagToUI();
   openModal('settings-modal');
 }
 
@@ -8526,6 +8540,54 @@ const SHOP_URL = 'https://wanwan-cyber.github.io/shop/'; // 官網
 function openDressupStage() {
   // 開新分頁打開搭配劇場（加 dev=1 讓按鈕也顯示 + 跳到 dressup 頁）
   window.open(SHOP_URL + '?dev=1#/dressup', '_blank');
+}
+// ☀️ 春夏商品一鍵上架／收起（官網讀 feature flag: showSummer）
+async function fetchFeatureFlags() {
+  const res = await fetch(appSettings.syncUrl + '?action=getFeatureFlags&t=' + Date.now());
+  const data = await res.json();
+  if (!data.ok || !data.flags) throw new Error(data.error || '讀不到雲端設定');
+  return data.flags;
+}
+function showSummerState(show, extra) {
+  const st = document.getElementById('summer-status');
+  if (!st) return;
+  st.textContent = (show ? '目前：☀️ 官網有顯示春夏商品（有庫存的）' : '目前：❄️ 官網已收起春夏商品') + (extra || '');
+  st.style.color = 'var(--text-muted)';
+}
+async function loadSummerFlagToUI() {
+  const st = document.getElementById('summer-status');
+  if (!st) return;
+  if (!appSettings.syncEnabled || !appSettings.syncUrl) { st.textContent = '⚠ 請先設定雲端同步'; return; }
+  st.textContent = '讀取中...';
+  try { showSummerState((await fetchFeatureFlags()).showSummer === true); }
+  catch (e) { st.textContent = '⚠ 讀取失敗：' + e.message; }
+}
+async function setSummerOnShop(show) {
+  const st = document.getElementById('summer-status');
+  if (!appSettings.syncEnabled || !appSettings.syncUrl) { toast('請先設定雲端同步', 'warn'); return; }
+  if (!confirm(show ? '要讓官網顯示春夏商品嗎？\n\n只會出現有庫存的春夏衣服。' : '要把官網的春夏商品收起來嗎？\n\nPOS 資料不會改動，店裡照常可以賣。')) return;
+  ['summer-on-btn', 'summer-off-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = true; });
+  if (st) { st.textContent = '儲存中...'; st.style.color = 'var(--text-muted)'; }
+  try {
+    const flags = Object.assign(await fetchFeatureFlags(), { showSummer: !!show });
+    const res = await fetch(appSettings.syncUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveFeatureFlags', flags }),
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || '儲存失敗');
+    const after = await fetchFeatureFlags(); // 讀回來確認真的存進去
+    if ((after.showSummer === true) !== !!show) throw new Error('雲端沒有存到這個設定（後台可能需要更新）');
+    showSummerState(!!show, '　✓ 已儲存，客人重新整理官網就會看到');
+    if (st) st.style.color = 'var(--success)';
+    toast(show ? '☀️ 官網已上架春夏商品' : '❄️ 官網已收起春夏商品', 'success');
+  } catch (err) {
+    if (st) { st.textContent = '⚠ ' + err.message; st.style.color = 'var(--danger)'; }
+    toast('⚠ ' + err.message, 'warn');
+  } finally {
+    ['summer-on-btn', 'summer-off-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = false; });
+  }
 }
 async function loadDressupEnabledToUI() {
   const checkbox = document.getElementById('set-dressup-enabled');
@@ -8556,7 +8618,7 @@ async function saveDressupEnabled(enabled) {
     const res = await fetch(appSettings.syncUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'saveFeatureFlags', flags: { dressupEnabled: !!enabled } }),
+      body: JSON.stringify({ action: 'saveFeatureFlags', flags: Object.assign(await fetchFeatureFlags(), { dressupEnabled: !!enabled }) }),
     });
     const data = await res.json();
     if (data.ok) {
