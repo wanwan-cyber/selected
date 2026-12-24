@@ -1222,6 +1222,28 @@
     .xmas .sidebar > canvas { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { .xmas .xmas-lights::after { animation: none; } .xmas .sidebar > canvas { display: none; } }
+
+  /* ══ 🥂 跨年布置（html 有 .ny 才生效，設定見頁尾 NY）══ */
+  .ny-bunting { display: none; }
+  @media screen {
+    .ny .ny-bunting { display: block; height: 20px; flex-shrink: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20'%3E%3Cpath d='M0 1Q80 13 160 1' fill='none' stroke='%235C4A3A' stroke-width='1.1'/%3E%3Cpath d='M14 3.6 L26 3.6 L20 14.6 Z' fill='%23D9B45A'/%3E%3Cpath d='M54 6.4 L66 6.4 L60 17.4 Z' fill='%23FFFDFA'/%3E%3Cpath d='M94 6.4 L106 6.4 L100 17.4 Z' fill='%23C98B7A'/%3E%3Cpath d='M134 3.6 L146 3.6 L140 14.6 Z' fill='%23EAD7A8'/%3E%3C/svg%3E") 0 0 repeat-x; pointer-events: none; }
+    .ny .cat-bar { border-bottom: none; }
+    .ny .product-grid { padding-top: 6px; }
+    .ny .sidebar { position: relative; }
+    .ny .sidebar > * { position: relative; z-index: 1; }
+    .ny .sidebar-logo { font-size: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Cg transform='rotate%28-16 44 94%29'%3E%3Cpath d='M35.5 26 L52.5 26 L50.5 52 Q44 61 37.5 52 Z' fill='%23D9B45A'/%3E%3Cpath d='M34 10 L54 10 L50.5 52 Q44 61 37.5 52 Z' fill='rgba%28255,253,250,.25%29' stroke='%23EAD7A8' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M44 58 L44 92' stroke='%23EAD7A8' stroke-width='2.4'/%3E%3Cellipse cx='44' cy='93' rx='10' ry='3' fill='%23EAD7A8'/%3E%3C/g%3E%3Cg transform='rotate%2816 76 94%29'%3E%3Cpath d='M67.5 26 L84.5 26 L82.5 52 Q76 61 69.5 52 Z' fill='%23D9B45A'/%3E%3Cpath d='M66 10 L86 10 L82.5 52 Q76 61 69.5 52 Z' fill='rgba%28255,253,250,.25%29' stroke='%23EAD7A8' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M76 58 L76 92' stroke='%23EAD7A8' stroke-width='2.4'/%3E%3Cellipse cx='76' cy='93' rx='10' ry='3' fill='%23EAD7A8'/%3E%3C/g%3E%3Cpath d='M60 0Q60 10 70 10Q60 10 60 20Q60 10 50 10Q60 10 60 0Z' fill='%23F0C95C'/%3E%3Cpath d='M43 0Q43 4 47 4Q43 4 43 8Q43 4 39 4Q43 4 43 0Z' fill='%23C98B7A'/%3E%3Cpath d='M79 0.5Q79 5 83.5 5Q79 5 79 9.5Q79 5 74.5 5Q79 5 79 0.5Z' fill='%23FFFDFA'/%3E%3C/svg%3E") center/auto 40px no-repeat; }
+    .ny .sidebar > canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .ny .grand-display::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M14 6Q14 10 18 10Q14 10 14 14Q14 10 10 10Q14 10 14 6Z' fill='%23F0C95C'/%3E%3Cpath d='M52 23.4Q52 26 54.6 26Q52 26 52 28.6Q52 26 49.4 26Q52 26 52 23.4Z' fill='%23fff'/%3E%3Cpath d='M88 4.8Q88 8 91.2 8Q88 8 88 11.2Q88 8 84.8 8Q88 8 88 4.8Z' fill='%23EAD7A8'/%3E%3Cpath d='M110 27.8Q110 30 112.2 30Q110 30 110 32.2Q110 30 107.8 30Q110 30 110 27.8Z' fill='%23F0C95C'/%3E%3C/svg%3E") 0 0 repeat-x; opacity: .9; }
+    .ny .checkout-btn:not(:disabled), .ny .cart-mini-bar .mini-checkout-btn:not(:disabled) { background: #9C7A2E; box-shadow: none; }
+    .ny .checkout-btn:not(:disabled):hover { background: #866824; }
+    .ny .cart-items .empty-state .icon { font-size: 0; height: 110px; margin: 0 auto 8px; opacity: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110'%3E%3Cg transform='rotate%28-16 44 94%29'%3E%3Cpath d='M35.5 26 L52.5 26 L50.5 52 Q44 61 37.5 52 Z' fill='%23D9B45A'/%3E%3Cpath d='M34 10 L54 10 L50.5 52 Q44 61 37.5 52 Z' fill='none' stroke='%238B6F47' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M44 58 L44 92' stroke='%238B6F47' stroke-width='2'/%3E%3Cellipse cx='44' cy='93' rx='10' ry='3' fill='%238B6F47'/%3E%3C/g%3E%3Cg transform='rotate%2816 76 94%29'%3E%3Cpath d='M67.5 26 L84.5 26 L82.5 52 Q76 61 69.5 52 Z' fill='%23D9B45A'/%3E%3Cpath d='M66 10 L86 10 L82.5 52 Q76 61 69.5 52 Z' fill='none' stroke='%238B6F47' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M76 58 L76 92' stroke='%238B6F47' stroke-width='2'/%3E%3Cellipse cx='76' cy='93' rx='10' ry='3' fill='%238B6F47'/%3E%3C/g%3E%3Cpath d='M60 0Q60 10 70 10Q60 10 60 20Q60 10 50 10Q60 10 60 0Z' fill='%23D9B45A'/%3E%3Cpath d='M43 0Q43 4 47 4Q43 4 43 8Q43 4 39 4Q43 4 43 0Z' fill='%23C98B7A'/%3E%3Cpath d='M79 0.5Q79 5 83.5 5Q79 5 79 9.5Q79 5 74.5 5Q79 5 79 0.5Z' fill='%23EAD7A8'/%3E%3C/svg%3E") center/contain no-repeat; }
+    .ny .cart-items .empty-state .icon + p::before { content: 'Happy New Year'; display: block; font: italic 24px/1.3 Georgia, serif; color: #B8913A; margin-bottom: 2px; }
+    .ny .page-title .title-bar { width: 6px; border-radius: 3px; background: repeating-linear-gradient(-45deg, #D9B45A 0 5px, #FFFDFA 5px 9px); box-shadow: 0 0 0 1px rgba(185,145,58,.4); }
+  }
+  @media screen and (max-width: 768px) {
+    .ny .sidebar > canvas { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ny .sidebar > canvas { display: none; } }
   /* 選單裡先收起來的頁面（設定可打開） */
   .sidebar-nav button.nav-optional { display: none; }
   /* 廠商統計：現貨總成本 */
@@ -1298,6 +1320,7 @@
         </div>
         <div class="cat-bar" id="cat-bar"></div>
         <div class="xmas-lights" aria-hidden="true"></div>
+        <div class="ny-bunting" aria-hidden="true"></div>
         <div class="product-grid" id="product-grid"></div>
       </div>
       <div class="pos-right">
@@ -2415,6 +2438,9 @@
       </div>
       <label id="xmas-setting" style="display:none;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:14px;cursor:pointer;">
         <input type="checkbox" id="xmas-toggle" style="width:18px;height:18px;" onchange="xmasSet(this.checked)"> 🎄 顯示聖誕布置 <span style="font-size:12px;font-weight:400;color:var(--text-muted);">只影響這台裝置</span>
+      </label>
+      <label id="ny-setting" style="display:none;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:14px;cursor:pointer;">
+        <input type="checkbox" id="ny-toggle" style="width:18px;height:18px;" onchange="nySet(this.checked)"> 🥂 顯示跨年布置 <span style="font-size:12px;font-weight:400;color:var(--text-muted);">只影響這台裝置</span>
       </label>
       <div class="variant-section">
         <h4>☁ 雲端同步 (Google Sheets)</h4>
@@ -14502,9 +14528,10 @@ function escapeAttrOO(s) { return escapeHtmlOO(s).replace(/'/g, '&#39;'); }
 <!-- 🎄 聖誕布置：期間內自動開，過了自動收起；網址加 ?xmas=1 可預覽 -->
 <script>
 (function () {
-  const XMAS_START = '11-19', XMAS_END = '12-31', KEY = 'pos_xmas_off';
+  const XMAS_START = '11-19', XMAS_END = '12-25', KEY = 'pos_xmas_off';
   const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const season = new URLSearchParams(location.search).get('xmas') === '1' || (md >= XMAS_START && md <= XMAS_END);
+  const qs = new URLSearchParams(location.search);
+  const season = qs.get('xmas') === '1' || (md >= XMAS_START && md <= XMAS_END && qs.get('ny') !== '1');
   const root = document.documentElement, bar = document.querySelector('.sidebar'), box = document.getElementById('xmas-toggle');
   if (!season || !bar) return;
   let off = false; try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
@@ -14528,6 +14555,44 @@ function escapeAttrOO(s) { return escapeHtmlOO(s).replace(/'/g, '&#39;'); }
   }
   function apply(on) { root.classList.toggle('xmas', on); box.checked = on; snow(on); }
   window.xmasSet = on => { try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch (e) {} apply(on); };
+  apply(!off);
+})();
+</script>
+<!-- 🥂 跨年布置：12/26～1/4 自動開，過了自動收起；網址加 ?ny=1 可預覽 -->
+<script>
+(function () {
+  const NY_START = '12-26', NY_END = '01-04', KEY = 'pos_ny_off';
+  const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const season = new URLSearchParams(location.search).get('ny') === '1' || md >= NY_START || md <= NY_END;
+  const root = document.documentElement, bar = document.querySelector('.sidebar'), box = document.getElementById('ny-toggle');
+  if (!season || !bar) return;
+  let off = false; try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  document.getElementById('ny-setting').style.display = 'flex';
+  // 金色紙片只飄在左邊選單，不會蓋到商品和金額
+  const PAL = ['#D9B45A', '#D9B45A', '#EAD7A8', '#C98B7A', '#F0C95C'];
+  let cv = null, timer = 0, bits = [];
+  function confetti(on) {
+    clearInterval(timer);
+    if (!on) { if (cv) cv.remove(); cv = null; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); bar.prepend(cv);
+    const c = cv.getContext('2d');
+    bits = Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), w: 2.5 + Math.random() * 2.5, h: 1.4 + Math.random() * 1.2, s: .0006 + Math.random() * .0011, a: Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .1, col: PAL[Math.floor(Math.random() * PAL.length)] }));
+    timer = setInterval(() => {
+      if (document.hidden || innerWidth <= 768) return;
+      const w = bar.clientWidth, H = bar.clientHeight;
+      if (cv.width !== w || cv.height !== H) { cv.width = w; cv.height = H; }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, H);
+      bits.forEach(b => {
+        b.y += b.s; b.a += .03; b.r += b.vr; if (b.y > 1) { b.y = 0; b.x = Math.random(); }
+        c.setTransform(1, 0, 0, 1, b.x * w + Math.sin(b.a) * 4, b.y * H); c.rotate(b.r); c.scale(1, Math.cos(b.a * 2));
+        c.globalAlpha = .8; c.fillStyle = b.col; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+      });
+      c.globalAlpha = 1;
+    }, 50);
+  }
+  function apply(on) { root.classList.toggle('ny', on); box.checked = on; confetti(on); }
+  window.nySet = on => { try { on ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch (e) {} apply(on); };
   apply(!off);
 })();
 </script>
