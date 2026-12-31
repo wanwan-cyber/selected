@@ -4540,6 +4540,13 @@ function calcTotals() {
   if (discType === 'fixed' && discVal > 0) manualDisc = Math.min(discVal, subtotal);
 
   let couponDisc = 0;
+  // 套用後又拿掉商品、變成沒滿額（或取出舊掛單時券已過期）→ 自動取消
+  const couponIssue = appliedCoupon && subtotal > 0 ? couponProblem(appliedCoupon, subtotal) : '';
+  if (couponIssue) {
+    appliedCoupon = null;
+    document.getElementById('coupon-input').value = '';
+    toast('已取消優惠券：' + couponIssue, 'warn');
+  }
   if (appliedCoupon) {
     if (appliedCoupon.type === 'pct') {
       // 優惠券百分比 = 打幾折：填 9 = 9 折、填 8.5 = 85 折
@@ -4763,14 +4770,31 @@ function getMemberTierClass(spent) {
 }
 
 // ======================== COUPON ========================
+// 優惠券檢查：純數字代碼從試算表回來會變成數字、日期會變成 UTC 時間，比對前先轉回來（台灣時間）
+function couponCode(c) { return String(c.code).trim().toUpperCase(); }
+function couponDay(v) {
+  if (!v) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const t = Date.parse(v); return isNaN(t) ? '' : new Date(t + 288e5).toISOString().slice(0, 10);
+}
+function couponExpired(c) { const e = couponDay(c.end); return !!e && couponDay(new Date().toISOString()) > e; }
+function couponProblem(c, subtotal) { // 可以用就回傳空字串
+  const md = d => Number(d.slice(5, 7)) + '/' + Number(d.slice(8)), s = couponDay(c.start);
+  if (couponExpired(c)) return `優惠券 ${couponCode(c)} 已過期（到 ${md(couponDay(c.end))}）`;
+  if (s && couponDay(new Date().toISOString()) < s) return `優惠券 ${couponCode(c)} 從 ${md(s)} 才開始`;
+  if (c.minOrder > 0 && subtotal < c.minOrder) return `需消費滿 ${fmt(c.minOrder)} 才可使用`;
+  return '';
+}
+
 function applyCoupon() {
   const code = document.getElementById('coupon-input').value.trim().toUpperCase();
   if (!code) return;
-  const c = coupons.find(x => x.code === code && x.active);
+  const c = coupons.find(x => couponCode(x) === code && x.active);
   if (!c) { toast('優惠券不存在或已停用', 'error'); return; }
   if (c.maxUses > 0 && c.used >= c.maxUses) { toast('此優惠券已達使用上限', 'warn'); return; }
   const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-  if (c.minOrder > 0 && subtotal < c.minOrder) { toast(`需消費滿 ${fmt(c.minOrder)} 才可使用`, 'warn'); return; }
+  const problem = couponProblem(c, subtotal);
+  if (problem) { toast(problem, 'warn'); return; }
   appliedCoupon = c;
   toast('優惠券套用成功！', 'success');
   calcTotals();
@@ -8755,7 +8779,7 @@ function renderStore3dStats() {
     : `<div class="s3s-nums">${num('今天', week[0].visitors)}${num('昨天', week[1].visitors)}${num('近 7 天', all)}${num('累計', st.total.visitors)}</div>
       <div class="s3s-cols"><div><h5>每天進店人數</h5>${week.map(d => row(d.label, d.visitors, d.visitors / max * 100)).join('')}</div>
       <div><h5>進店後做了什麼（近 7 天）</h5>${did.map(([n, k]) => row(n, sum(k), all ? sum(k) / all * 100 : 0, sum(k) + ' 人次')).join('')}</div></div>
-      <p class="s3s-note">從 ${st.since.replace(/-/g, '/')} 開始記錄。同一支手機一天算一個人，隔天再來會再算一次。<br>開過 POS 的瀏覽器不計入，你自己逛不會影響數字。</p>`;
+      <p class="s3s-note">從 ${st.since.replace(/-/g, '/')} 開始記錄。同一支手機一天算一個人，隔天再來會再算一次。<br>開過 POS 的瀏覽器不計入；用主畫面圖示開 POS、或從 LINE 點進官網，還是會算進去。</p>`;
 }
 
 // 📊 商品觀看數（從 Apps Script 拉、不存 localStorage、只在記憶體）
@@ -9788,14 +9812,14 @@ function renderCoupons() {
       discLabel = '-' + fmt(c.value);
     }
     return `
-    <div class="coupon-card ${c.active?'':'inactive'}">
+    <div class="coupon-card ${c.active && !couponExpired(c)?'':'inactive'}">
       <div class="cc-discount">${discLabel}</div>
       <div class="cc-code">${c.code}</div>
       <div class="cc-desc">${c.name}</div>
       <div class="cc-meta">
         <span>最低 ${c.minOrder>0?fmt(c.minOrder):'無限制'}</span>
         <span>已用 ${c.used}${c.maxUses>0?'/'+c.maxUses:''}</span>
-        ${c.start||c.end?`<span>${c.start||'—'} ~ ${c.end||'—'}</span>`:''}
+        ${c.start||c.end?`<span>${couponDay(c.start)||'—'} ~ ${couponDay(c.end)||'—'}</span>`:''}${couponExpired(c)?'<span style="color:var(--danger);font-weight:700;">已過期</span>':''}
       </div>
       <div class="cc-actions">
         <button class="btn ${c.active?'btn-outline':'btn-primary'} btn-sm" style="flex:1;" onclick="toggleCoupon('${c.id}')">${c.active?'停用':'啟用'}</button>
@@ -9845,7 +9869,7 @@ function saveCoupon() {
       return;
     }
   }
-  if (coupons.find(x => x.code === code)) { toast('代碼已存在', 'error'); return; }
+  if (coupons.find(x => couponCode(x) === code)) { toast('代碼已存在', 'error'); return; }
   coupons.push({
     id: uid(), code, name,
     type,
